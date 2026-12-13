@@ -6,8 +6,9 @@
  },
  "files": {
   "prompts": {
-   "build_prompts.py": "0abc2130a484c0086b0181cdff6375ac88153eea87fab91516f83c7f7a525aa8",
+   "build_prompts.py": "2c5b4497152c094ab7c71a777efcf6c6c69ebe29667c0dbb3262234d221f55fd",
    "docs/L_WEEKDAYS.csv": "68c4b76a71b0ae49ac710b6dec96d7387e067c2b20004b154ca479c62a094756",
+   "docs/cfr_234_2.md": "f9e4c9fddd216594a065d690fa136c1e93308b1c46481ad0cc342c44de7d5c15",
    "docs/field_dictionary.md": "0691a1d540f07996f4e31acc044e6675ff470e836db58d4071c7fe79b0c65b78",
    "docs/official_business_text.md": "09a12d2f186c018ffe8cc24ccd228ff754ab4e76becbedfc8bfe2410ae22474e",
    "prompts/arm_b.md": "174ae886ed7fc857a79ae38e1667ed1317077fed27ff054f1024a5e4ffe21a94",
@@ -15,6 +16,7 @@
    "prompts/c1.md": "3b23f3cbca7416e53f16fcf53fce1fc70058d8beff6fdb5d88e46b0bee6d81a1",
    "prompts/c1_sentences.md": "870e18d00e8ee778ca2e68535c77723e5b5870cebcebb53e60d414614485d337",
    "prompts/c2.md": "59960eae541ca605dc974a7836ee583c1a8caccf30b74b75c50c6120b6b78674",
+   "prompts/c2_cfr.md": "7af7930fd4c471961e86822a4e7d9d4469112aa991dd8c00fbdbbd3fef3d21bc",
    "prompts/c3.md": "e021936d174cf2b6558b1aa4fffd320903626079db29142d411dc52d497ad16e",
    "prompts/c3_rules.md": "3d36b0982ff3ae58136eafd42d9a4cda9083e2a4a2bcffe3569a71117943d9d8",
    "prompts/shared_instructions.md": "c5e990552ba99d83c99bb9ecfbcdf98daa5c6c5b949b66ae6358fc3a5f127c91",
@@ -32,7 +34,7 @@
    "controls.json": "172e0c88bc2ee330d6f54da80a0291f1065b9ceabf444b51e80f55aeddbea92a"
   },
   "run_plan": {
-   "run_plan.json": "82397049d1c5ab3bb82b17eb8815412691fa75526432fcc32895b17980c6c578"
+   "run_plan.json": "6783167eff297077fc61d2d87b7957e18dbea748fa66bf83a58be284c30aed5d"
   },
   "runner": {
    "diagnose.py": "180b543cdf2bc8842f711b6514f681cb7a1025fa106e1fb1710e99d50b53f1ee",

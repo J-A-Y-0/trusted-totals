@@ -20,7 +20,7 @@ python3 charts.py
 python3 -m pytest -q
 ```
 
-`analyze.py` rebuilds policy counts, correctness, paired validation comparisons and intervals from the CSVs, and diagnosis scores from the grading files. [recorded_evidence.json](results/recorded_evidence.json) supplies the aggregates that require original answer values, response text, or alternate-tolerance replay. [measured_usage.json](results/measured_usage.json) records actual charges and aggregate token usage.
+`analyze.py` rebuilds the original study summary from the CSVs, grading files and [recorded evidence](results/recorded_evidence.json). [measured_usage.json](results/measured_usage.json) records charges and aggregate token usage for that collection. `facts.py` also reproduces the [CFR follow-up](results/cfr-baseline.md) using the released scores and recorded aggregates for exact value matches, the denominator audit and request charges.
 
 ## Rebuild the data and run the checks
 
@@ -38,7 +38,7 @@ The reconciliation reruns the reference SQL and deliberately altered queries. It
 
 ## Collect a fresh set of model answers
 
-The published collection cost **$3.25 across 2,489 API requests**, including retries, repairs, diagnosis and repeat runs. [cost.json](results/cost.json) contains pre-run estimates. Actual charges and aggregate token usage are in [measured_usage.json](results/measured_usage.json). The request options and token limits are in [providers.py](providers.py) and [provider_http.py](provider_http.py). Model output, availability and API charges can vary across collections.
+The published runs cost **$3.38 across 2,681 API requests**. The original collection cost $3.25 across 2,489 requests, including retries, repairs, diagnosis and repeat runs. The [CFR follow-up](results/cfr-baseline.md) added 192 requests and about $0.135. [cost.json](results/cost.json) contains pre-run estimates for the original collection. The request options and token limits are in [providers.py](providers.py) and [provider_http.py](provider_http.py). Model output, availability and API charges can vary across collections.
 
 Set `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` in your shell environment and set `SPEND_LIMIT_USD` to your desired dollar limit. A database built with a different SQLite version may have different file bytes. After verifying your downloads and reconciliation, you can record a manifest for that database with `python3 freeze.py --write --manifest _local/manifest.json` and pass `--manifest _local/manifest.json` to the collection command.
 
@@ -62,6 +62,7 @@ New scores and responses go under `_local/runs/`. To grade a fresh diagnosis, pr
 | SQL mutations and Figure 4 | `reconcile.py` → [mutation.json](results/mutation.json), `charts.py` → [Figure 4](figures/03-fig4-tolerance.png) |
 | Before and after the diagnosed rule | `analyze.py` → [validation comparison](results/summary.md#adding-the-diagnosed-rule-to-unseen-questions), `facts.py` (`validation_facts`) |
 | Prompt comparison table | `analyze.py` → [documentation comparison](results/summary.md#documentation-and-reconciled-rules) |
+| C2 plus 14 CFR § 234.2 definitions | [CFR baseline report](results/cfr-baseline.md), [per-question scores](results/runs/small-c2cfr-heldout.csv), `facts.py` (`cfr_facts`) |
 | Proposed architecture and Figure 5 | `charts.py` → [Figure 5](figures/03-fig5-architecture.png) |
 
 [Question sets](questions/) join to [per-question scores](results/runs/) by question ID. Both scoring cohorts appear in [summary.json](results/summary.json) and [summary.md](results/summary.md), labeled `including C17/C20/U12` and `excluding C17/C20/U12`. Exclusion drops the nine questions whose arrival-count definition depends on the table convention. The CSV field `definition_dependent` marks those questions. The report prints 95% Wilson intervals alongside proportions. In JSON, each interval is stored with its numerator and denominator in `wilson_95` fields.

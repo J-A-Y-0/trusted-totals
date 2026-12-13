@@ -16,7 +16,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from reconcile import ON_TIME
-from analyze import candidate_marks
+from analyze import candidate_marks, pair_agreement, scored_rows
 from gate import Registry, exact_tol
 from reference import load_questions, variant_sets
 from rules import VARIANT_RULE
@@ -295,9 +295,11 @@ def release_facts(summary, heldout):
                  f"results/runs/{scores_path.name}, full cohort; exploratory replay")
 
 
-def lookup_replay_facts(controls, heldout, declarations):
+def lookup_replay_facts(summary, controls, heldout, declarations):
     scored = []
     for path in sorted((RESULTS / "runs").glob("*.csv")):
+        if path.stem not in summary["technical_failures_by_run"]:
+            continue  # Preserve the original lookup-replay cohort.
         with path.open(encoding="utf-8", newline="") as file:
             scored.extend(row for row in csv.DictReader(file) if row["scored"] == "True")
 
@@ -314,7 +316,7 @@ def lookup_replay_facts(controls, heldout, declarations):
     declared = {tuple(case[field] for field in columns): case["intent"] for case in declarations}
     assert wrong.keys() == declared.keys() and len(declared) == len(declarations)
     emit("Wrong declarations resolving to published totals", f"{len(wrong):,}/{len(scored):,}",
-         "results/runs/*.csv, scored rows")
+         "results/runs/*.csv, original study scored rows")
     for question_id in sorted({row["question_id"] for row in wrong.values()}):
         q = heldout[question_id]
         emit(f"{question_id} question", q["text"], "questions/heldout.json")
@@ -535,6 +537,66 @@ def cost_facts(usage):
     emit("Queries in the local typical-query benchmark", len(bench["typical_queries"]), "results/bench.json")
 
 
+def cfr_facts(summary, usage, questions):
+    print("\n## CFR definition baseline")
+    plan = load(HERE / "run_plan.json")
+    models = plan["pairs"]["small"]
+    metrics = {q["id"]: q["intent"]["metric"].split(":")[0] for q in questions if q["scored"]}
+    metric_counts = Counter(metrics.values())
+    emit("Non-airport on-time questions", metric_counts["on_time_pct"], "questions/heldout.json")
+
+    # These aggregates require original SQL, answer values or request accounting.
+    report = "results/cfr-baseline.md"
+    denominator_categories = ("all scheduled", "operated only or subset", "other or unauditable")
+    denominator_counts = {
+        "c1": {HAIKU: (1, 25, 1), LUNA: (2, 25, 0)},
+        "c2": {HAIKU: (7, 20, 0), LUNA: (5, 22, 0)},
+        "c2_cfr": {HAIKU: (7, 20, 0), LUNA: (5, 22, 0)},
+        "c3": {HAIKU: (27, 0, 0), LUNA: (27, 0, 0)},
+    }
+    cfr_spend = {HAIKU: Decimal("0.079786200"), LUNA: Decimal("0.055348925")}
+    cfr_requests = 192
+    for condition in denominator_counts:
+        run = f"small-{condition.replace('_', '')}-heldout"
+        step = next(step for step in plan["steps"] if step["name"] == run)
+        source = f"results/runs/{run}.csv"
+        rows = [r for r in scored_rows(HERE / source, step, models, questions) if r["scored"]]
+        paired = pair_agreement(rows, None, None)["counts"]
+        emit(f"{run} agreed wrong", paired["agreement_on_wrong"], source)
+        if condition == "c2_cfr":
+            emit(f"{run} identical wrong values", 31, f"{report}, recorded value matches")
+        else:
+            original = summary["q1"][run][FULL]["heldout"]["pair_agreement"]["counts"]
+            emit(f"{run} identical wrong values", original.get("same_wrong_values_literal", 0), SUMMARY)
+        for model in models:
+            label = f"{run} {MODEL_NAMES[model]}"
+            scored = [r for r in rows if r["model_id"] == model]
+            correct = [r for r in scored if r["outcome"] == "correct"]
+            emit(f"{label} correct", f"{len(correct)}/{len(scored)}", source)
+            correct_by_metric = Counter(metrics[r["question_id"]] for r in correct)
+            for metric in ("on_time_pct", "cause_pct", "cause_count"):
+                emit(f"{label} {metric} correct", f"{correct_by_metric[metric]}/{metric_counts[metric]}", source)
+            counts = denominator_counts[condition][model]
+            assert sum(counts) == metric_counts["on_time_pct"]
+            for category, count in zip(denominator_categories, counts, strict=True):
+                emit(f"{label} denominator {category}", count, f"{report}, recorded SQL audit")
+        if condition == "c2_cfr":
+            spend_source = f"{report}, recorded request aggregates"
+            for model in models:
+                emit(f"{run} {MODEL_NAMES[model]} API spend", f"${cfr_spend[model]:.9f}", spend_source)
+            total = sum(cfr_spend.values())
+            emit(f"{run} requests", cfr_requests, spend_source)
+            emit(f"{run} total API spend", f"${total:.9f}", spend_source)
+            combined_source = f"results/measured_usage.json; {report}"
+            emit("Combined API requests", usage["request_count"] + cfr_requests, combined_source)
+            emit("Combined API spend to cents", f"${Decimal(usage['total_usd']) + total:.2f}", combined_source)
+
+    for model, flips in ((HAIKU, 3), (LUNA, 4)):
+        for change in ("gained", "lost"):
+            emit(f"C2 to CFR {MODEL_NAMES[model]} scheduled denominators {change}",
+                 flips, f"{report}, recorded paired SQL audit")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local", type=Path, default=os.environ.get("BTS_LOCAL"),
@@ -556,13 +618,14 @@ def main():
     question_facts(summary, questions)
     opening_facts(summary, controls, august, usage, examples["opening_sql"])
     release_facts(summary, heldout)
-    lookup_replay_facts(controls, heldout, examples["wrong_declaration_intents"])
+    lookup_replay_facts(summary, controls, heldout, examples["wrong_declaration_intents"])
     attribution_facts(questions)
     tolerance_facts(controls, mutation)
     diagnosis_facts(summary, usage)
     validation_facts(summary)
     prompt_and_view_facts(summary)
     cost_facts(usage)
+    cfr_facts(summary, usage, questions)
 
 
 if __name__ == "__main__":

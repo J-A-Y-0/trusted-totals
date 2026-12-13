@@ -77,6 +77,14 @@
       "type": "answers"
     },
     {
+      "condition": "c2_cfr",
+      "name": "small-c2cfr-heldout",
+      "pair": "small",
+      "split": "heldout",
+      "stage": "prompt-comparison",
+      "type": "answers"
+    },
+    {
       "condition": "c3",
       "name": "small-c3-heldout",
       "pair": "small",

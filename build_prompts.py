@@ -6,6 +6,7 @@
 Each prompt is the fixed prefix sent before "\\n\\nManager question:\\n<question>":
   c1      task instructions + flights DDL (22 kept columns) + the definitions table of docs/field_dictionary.md
   c2      c1 + the quoted official excerpts of docs/official_business_text.md
+  c2_cfr  c2 + the quoted definitions of docs/cfr_234_2.md
   c3            c2 + rules stated explicitly
   c1_sentences  c1 + the same rules
   arm_b         c2 with the reporting view schemas added
@@ -28,7 +29,7 @@ PROMPTS = HERE / "prompts"
 QUESTION_MARKER = "\n\nManager question:\n"
 C3_HEADING = "# Rules stated explicitly"
 ARM_C_ACCESS = "Only the views below can be queried. The field dictionary describes the source records."
-CONDITIONS = ("c1", "c2", "c3", "c1_sentences", "arm_b", "arm_c")
+CONDITIONS = ("c1", "c2", "c2_cfr", "c3", "c1_sentences", "arm_b", "arm_c")
 ACCESS_MODE = dict.fromkeys(CONDITIONS, "flights") | {"arm_b": "views_raw", "arm_c": "views_only"}
 
 
@@ -91,11 +92,14 @@ def build():
     dictionary += "\n\n## DayOfWeek codes (BTS lookup table)\n\n```csv\n" + weekdays + "\n```"
     c1 = "\n\n".join([task, "# Database", sql_block(ddl()), dictionary])
     c2 = "\n\n".join([c1, business])
+    cfr = "\n\n".join(line for line in read(HERE / "docs" / "cfr_234_2.md").splitlines() if line.startswith("> "))
+    c2_cfr = "\n\n".join([c2, cfr])
     c3 = "\n\n".join([c2, C3_HEADING, rules])
     c1_sentences = "\n\n".join([c1, C3_HEADING, rules])
     arm_b = "\n\n".join([task, "# Database", sql_block(ddl()), views, dictionary, business])
     arm_c = "\n\n".join([task, "# Database", ARM_C_ACCESS, views, dictionary, business])
-    out = {"c1": c1, "c2": c2, "c3": c3, "c1_sentences": c1_sentences, "arm_b": arm_b, "arm_c": arm_c}
+    out = {"c1": c1, "c2": c2, "c2_cfr": c2_cfr, "c3": c3,
+           "c1_sentences": c1_sentences, "arm_b": arm_b, "arm_c": arm_c}
     for name, text in out.items():
         if not text.startswith(task + "\n\n") or QUESTION_MARKER in text:
             raise AssertionError(f"{name}: shared instructions not first, or question marker inside prefix")

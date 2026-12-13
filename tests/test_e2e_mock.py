@@ -27,7 +27,7 @@ def test_every_condition_and_arm_runs_end_to_end(mock_all, capsys):
     base, args = mock_all
     assert run.main(args) == 0
     out = capsys.readouterr().out
-    assert {r["condition"] for r in ANSWERS} == {"c1", "c2", "c3", "c1_sentences", "arm_b", "arm_c"}
+    assert {r["condition"] for r in ANSWERS} == {"c1", "c2", "c2_cfr", "c3", "c1_sentences", "arm_b", "arm_c"}
     for r in ANSWERS:
         assert f"== {r['name']}" in out
         d = base / "runs" / r["name"]

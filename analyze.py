@@ -632,6 +632,9 @@ def study_summary(root, local=None, replay_log=None):
         if step["type"] not in ("answers", "rule_update_chain"):
             continue
         name = step["name"]
+        if recorded is not None and step["condition"] == "c2_cfr":
+            # The follow-up has its own published report and facts section.
+            continue
         qs = [q for q in questions[step["split"]] if q["split"] in step.get("splits", (q["split"],))]
         models = plan["pairs"][step["pair"]]
         score_file = (results / "runs" / f"{name}.csv" if local is None else

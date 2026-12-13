@@ -12,10 +12,10 @@ MANIFEST = HERE / "manifest.json"
 
 GROUPS = {
     "questions": ["questions/dev.json", "questions/heldout.json"],
-    "prompts": ["prompts/c1.md", "prompts/c2.md", "prompts/c3.md", "prompts/c1_sentences.md",
+    "prompts": ["prompts/c1.md", "prompts/c2.md", "prompts/c2_cfr.md", "prompts/c3.md", "prompts/c1_sentences.md",
                 "prompts/arm_b.md", "prompts/arm_c.md", "prompts/view_schema.md", "docs/L_WEEKDAYS.csv",
                 "prompts/shared_instructions.md", "prompts/c3_rules.md", "docs/field_dictionary.md",
-                "docs/official_business_text.md", "build_prompts.py"],
+                "docs/official_business_text.md", "docs/cfr_234_2.md", "build_prompts.py"],
     "views": ["views.sql"],
     "registry": ["controls.json"],
     "scorer": ["scoring.py", "vocab.py", "reference.py", "rules.py", "reconcile.py", "gate.py",
