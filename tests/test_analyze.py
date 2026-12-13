@@ -104,8 +104,8 @@ def test_q5_repeat_has_two_separate_validation_splits(summary):
     semantic = repeat["cohorts"][COHORTS[0]]["validation_semantic"]["gpt-6-luna"]
     assert (time["flips"]["strict"]["count"], time["flips"]["strict"]["n"]) == (1, 40)
     assert (semantic["flips"]["strict"]["count"], semantic["flips"]["strict"]["n"]) == (6, 36)
-    a3 = q5["small-rule-update-c1"]["cohorts"][COHORTS[0]]["validation_semantic"]["gpt-6-luna"]
-    assert a3["correct_to_wrong"] == 1 and a3["correct_delivered_rose"]
+    rule_update = q5["small-rule-update-c1"]["cohorts"][COHORTS[0]]["validation_semantic"]["gpt-6-luna"]
+    assert rule_update["correct_to_wrong"] == 1 and rule_update["correct_delivered_rose"]
     reduced = q5["small-rule-update-c1"]["cohorts"][COHORTS[1]]["validation_semantic"]["gpt-6-luna"]
     assert reduced["correct_to_wrong"] == 0 and reduced["flips"]["strict"]["n"] == 33
 

@@ -1,6 +1,6 @@
 """rule update prompts append the cumulative top-1 rules to the C1 or C2 base.
 
-    from a3 import build_prefix, RULE_UPDATE_SPLITS
+    from rule_update import build_prefix, RULE_UPDATE_SPLITS
     prefix, rule = build_prefix(Path("_local/diagnosis/small-c1-heldout-reconcile-r1.json"))
 
 The rule is the `top1.rule` the diagnoser script picked (no person selects or edits it). It is

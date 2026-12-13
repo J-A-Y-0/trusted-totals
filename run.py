@@ -295,7 +295,7 @@ def execute_diagnose(step, ctx):
     return results
 
 
-def execute_a3(step, ctx):
+def execute_rule_update(step, ctx):
     """Accumulate top rules on the diagnosis split, then evaluate the resulting prompt on validation."""
     name, base = step["name"], step["base_condition"]
     source = step["items_from"]
@@ -429,7 +429,7 @@ def main(argv=None):
     print(f"{'MOCK ' if args.mock else 'REPLAY ' if args.replay else ''}runs: {', '.join(r['name'] for r in runs)}")
     print(ctx.request_costs.summary())
     results = {}
-    execute = {"answers": execute_run, "diagnose": execute_diagnose, "rule_update_chain": execute_a3}
+    execute = {"answers": execute_run, "diagnose": execute_diagnose, "rule_update_chain": execute_rule_update}
     for i, run in enumerate(runs):
         try:
             rows = execute[run["type"]](run, ctx)

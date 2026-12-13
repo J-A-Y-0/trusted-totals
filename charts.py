@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgb
 from matplotlib.patches import FancyArrowPatch, Rectangle
+from matplotlib.path import Path as PlotPath
 
 from facts import (
     HERE, RESULTS, HAIKU, LUNA, MODEL_NAMES, RELATIVE_TIERS,
@@ -88,9 +89,9 @@ def held(summary):
     fig, ax = canvas(252)
     by_rule = agreed_wrong_gate(summary)["by_rule"]
     rows = (
-        ("Denominator (R2)", by_rule["R2"]),
-        ("Delay causes (R4)", by_rule["R4"]),
-        ("Other", by_rule["unknown/multiple"]),
+        ("On-time denominator", by_rule["R2"]),
+        ("Delay-cause split", by_rule["R4"]),
+        ("Ambiguous (two rules)", by_rule["unknown/multiple"]),
     )
     left, scale = 235, 15
     block(ax, left, 22, 12, 12, BLUE)
@@ -169,9 +170,9 @@ def architecture():
         label(ax, x + width / 2, y + height / 2, text, size=17, weight="bold",
               color=WRONG if accent else INK, align="center")
 
-    def arrow(start, end, *, dashed=False):
-        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=13,
-                                     color=SLATE, linewidth=1.4, shrinkA=0, shrinkB=0,
+    def arrow(*points, dashed=False):
+        ax.add_patch(FancyArrowPatch(path=PlotPath(points), arrowstyle="-|>", mutation_scale=13,
+                                     color=SLATE, linewidth=1.4,
                                      linestyle="--" if dashed else "-"))
 
     # Top row moves the published values into the serving path.
@@ -181,23 +182,30 @@ def architecture():
     arrow((200, 64), (235, 64))
     arrow((375, 64), (410, 64))
 
-    # CI reads the registry. The lookup either returns the published value or holds the answer.
-    box(25, 151, 260, 74, "Nightly reconciliation\nand altered-query tests")
-    arrow((262, 96), (262, 151), dashed=True)
-    box(300, 151, 180, 74, "Published value\nreturned")
-    arrow((445, 96), (445, 151))
-    label(ax, 455, 123, "when a published\nnumber matches", size=13, color=SLATE)
-    box(495, 151, 180, 74, "Held answers", accent=True)
-    arrow((585, 96), (585, 151))
+    box(25, 147, 242, 90, "Nightly reconciliation\nand altered-query tests")
+    arrow((251, 96), (251, 147), dashed=True)
 
-    # Route the held items into the proposal and approval flow.
-    ax.plot([585, 585, 115], [225, 270, 270], color=SLATE, linewidth=1.4)
-    arrow((115, 270), (115, 310))
-    box(25, 310, 180, 91, "Proposed rule")
-    box(255, 310, 180, 91, "Data owner")
-    box(485, 310, 190, 91, "View, metric\ndefinition,\nor prompt")
-    arrow((205, 355), (255, 355))
-    arrow((435, 355), (485, 355))
+    # A resolved control serves the published value and supplies the shadow comparison.
+    box(284, 147, 170, 90, "Published value\nreturned, with\nmatched slice")
+    control_branch = (369, 125)
+    arrow((435, 96), (435, 125), control_branch, (369, 147))
+    label(ax, 419, 110, "Control resolves", size=13, color=SLATE, align="right")
+
+    box(471, 147, 204, 90, "Generated SQL,\nreleased on\nagreement,\nmarked unchecked")
+    arrow((573, 96), (573, 147))
+    label(ax, 584, 121, "No control", size=13, color=SLATE)
+
+    box(25, 257, 180, 48, "Mismatches", accent=True)
+    arrow((115, 237), (115, 257))
+    arrow(control_branch, (275, 125), (275, 281), (205, 281), dashed=True)
+    label(ax, 285, 258, "shadow SQL compared", size=13, color=SLATE)
+
+    arrow((115, 305), (115, 326))
+    box(25, 326, 180, 91, "Proposed rule")
+    box(255, 326, 180, 91, "Data owner")
+    box(485, 326, 190, 91, "View, metric\ndefinition,\nor prompt")
+    arrow((205, 371.5), (255, 371.5))
+    arrow((435, 371.5), (485, 371.5))
     save(fig, "5-architecture")
 
 

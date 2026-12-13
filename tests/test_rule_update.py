@@ -43,29 +43,29 @@ def test_no_rule_means_the_rerun_is_skipped(tmp_path, data):
         rule_update.build_prefix(write(tmp_path, data))
 
 
-def test_a3_scope_is_the_76_validation_questions():
+def test_rule_update_scope_is_the_76_validation_questions():
     qs = json.loads((REAL / "questions" / "heldout.json").read_text())
     qs = qs["questions"] if isinstance(qs, dict) else qs
     assert rule_update.RULE_UPDATE_SPLITS == ("validation_time", "validation_semantic")
     assert sum(q["split"] in rule_update.RULE_UPDATE_SPLITS for q in qs) == 76
 
 
-def test_every_a3_step_uses_a_preceding_source():
+def test_every_rule_update_step_uses_a_preceding_source():
     plan = json.loads((REAL / "run_plan.json").read_text())
     outputs = set()
     for d in (s for s in plan["steps"] if s["type"] == "diagnose"):
         stem = d.get("items_from") or ("c3" if d["mode"] == "negative" else d["condition"])
         outputs |= {f"{stem}-{d['mode']}-r{k}" for k in range(1, d["repeats"] + 1)}
-    a3_steps = [s for s in plan["steps"] if s.get("condition") == "rule_update"]
-    chains = {s["name"]: s for s in a3_steps if s["type"] == "rule_update_chain"}
+    rule_update_steps = [s for s in plan["steps"] if s.get("condition") == "rule_update"]
+    chains = {s["name"]: s for s in rule_update_steps if s["type"] == "rule_update_chain"}
     assert set(chains) == {"small-rule-update-c1", "small-rule-update-c2"}
     assert all(s["items_from"] + "-reconcile-r1" in outputs for s in chains.values())
-    assert all(s["rule_update_from"] == "small-rule-update-c1" for s in a3_steps if s["type"] != "rule_update_chain")
-    assert all(s["splits"] == list(rule_update.RULE_UPDATE_SPLITS) for s in a3_steps)
+    assert all(s["rule_update_from"] == "small-rule-update-c1" for s in rule_update_steps if s["type"] != "rule_update_chain")
+    assert all(s["splits"] == list(rule_update.RULE_UPDATE_SPLITS) for s in rule_update_steps)
 
 
 @pytest.mark.parametrize("flag_rounds, rules_expected", [([1, 2, 3], 3), ([1, 1], 1), ([1, 2], 1)])
-def test_a3_only_diagnoses_diagnosis_split_and_locks_once(tmp_path, monkeypatch, flag_rounds, rules_expected):
+def test_rule_update_only_diagnoses_diagnosis_split_and_locks_once(tmp_path, monkeypatch, flag_rounds, rules_expected):
     from types import SimpleNamespace
 
     plan = json.loads((REAL / "run_plan.json").read_text())
@@ -100,7 +100,7 @@ def test_a3_only_diagnoses_diagnosis_split_and_locks_once(tmp_path, monkeypatch,
     monkeypatch.setattr(run, "execute_run", execute)
     monkeypatch.setattr(diagnose, "run", ask)
     ctx = SimpleNamespace(plan=plan, base=tmp_path, replay=False, mock=True, request_costs=None)
-    run.execute_a3(spec, ctx)
+    run.execute_rule_update(spec, ctx)
     assert len(calls) == len(flag_rounds)
     assert all(splits == ["diagnosis"] for _, splits, _ in calls[:-1])
     assert tuple(calls[-1][1]) == rule_update.RULE_UPDATE_SPLITS
@@ -110,6 +110,6 @@ def test_a3_only_diagnoses_diagnosis_split_and_locks_once(tmp_path, monkeypatch,
     locked_state = state.read_bytes()
     (diagnosis / f"{source}-reconcile-r2.json").write_text(json.dumps({"top1": {"rule": "Repeat 2 rule."}}))
     calls.clear()
-    run.execute_a3(spec, ctx)
+    run.execute_rule_update(spec, ctx)
     assert calls == [(spec["name"], list(rule_update.RULE_UPDATE_SPLITS), locked_prefix)]
     assert state.read_bytes() == locked_state

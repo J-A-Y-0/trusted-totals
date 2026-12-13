@@ -38,7 +38,7 @@ The reconciliation reruns the reference SQL and deliberately altered queries. It
 
 ## Collect a fresh set of model answers
 
-The published collection cost **$3.25 across 2,489 API requests**, including retries, repairs, diagnosis and repeat runs. The request options and token limits are in [providers.py](providers.py) and [provider_http.py](provider_http.py). Model output, availability and API charges can vary across collections.
+The published collection cost **$3.25 across 2,489 API requests**, including retries, repairs, diagnosis and repeat runs. [cost.json](results/cost.json) contains pre-run estimates. Actual charges and aggregate token usage are in [measured_usage.json](results/measured_usage.json). The request options and token limits are in [providers.py](providers.py) and [provider_http.py](provider_http.py). Model output, availability and API charges can vary across collections.
 
 Set `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` in your shell environment and set `SPEND_LIMIT_USD` to your desired dollar limit. A database built with a different SQLite version may have different file bytes. After verifying your downloads and reconciliation, you can record a manifest for that database with `python3 freeze.py --write --manifest _local/manifest.json` and pass `--manifest _local/manifest.json` to the collection command.
 
