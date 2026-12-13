@@ -1,0 +1,7 @@
+- On-time arrival percentage uses every scheduled operation reported for the month as its denominator, including cancelled and diverted flights.
+- Cancelled and diverted flights are never on time, including a diverted flight that later reached its destination.
+- An operated flight (neither cancelled nor diverted) with no recorded arrival delay counts as on time.
+- A late flight is split across delay causes in proportion to its minutes of each cause. Round each cause's monthly count to whole flights, then divide by every scheduled operation to get the cause percentage.
+- Airport arrival counts include cancelled and diverted flights that were scheduled to arrive at that airport.
+- National rates are pooled over all flights, never averaged across carriers.
+- FlightDate is stored as yyyy-mm-dd, not yyyymmdd as the field description says.

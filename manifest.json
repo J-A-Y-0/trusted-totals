@@ -1,0 +1,76 @@
+{
+ "database": {
+  "bytes": 1015783424,
+  "path": "_local/bts2025.sqlite",
+  "sha256": "fa27eff8221dc7de913a7947b0cf16b3572d20fe3d809fd651ab20e0ec0f6313"
+ },
+ "files": {
+  "prompts": {
+   "build_prompts.py": "0abc2130a484c0086b0181cdff6375ac88153eea87fab91516f83c7f7a525aa8",
+   "docs/L_WEEKDAYS.csv": "68c4b76a71b0ae49ac710b6dec96d7387e067c2b20004b154ca479c62a094756",
+   "docs/field_dictionary.md": "0691a1d540f07996f4e31acc044e6675ff470e836db58d4071c7fe79b0c65b78",
+   "docs/official_business_text.md": "09a12d2f186c018ffe8cc24ccd228ff754ab4e76becbedfc8bfe2410ae22474e",
+   "prompts/arm_b.md": "174ae886ed7fc857a79ae38e1667ed1317077fed27ff054f1024a5e4ffe21a94",
+   "prompts/arm_c.md": "1726a4621b3c0d3168f79bb5b8c0faafcf529fbfea5cd20a07c7c15bc954a5a2",
+   "prompts/c1.md": "3b23f3cbca7416e53f16fcf53fce1fc70058d8beff6fdb5d88e46b0bee6d81a1",
+   "prompts/c1_sentences.md": "870e18d00e8ee778ca2e68535c77723e5b5870cebcebb53e60d414614485d337",
+   "prompts/c2.md": "59960eae541ca605dc974a7836ee583c1a8caccf30b74b75c50c6120b6b78674",
+   "prompts/c3.md": "e021936d174cf2b6558b1aa4fffd320903626079db29142d411dc52d497ad16e",
+   "prompts/c3_rules.md": "3d36b0982ff3ae58136eafd42d9a4cda9083e2a4a2bcffe3569a71117943d9d8",
+   "prompts/shared_instructions.md": "c5e990552ba99d83c99bb9ecfbcdf98daa5c6c5b949b66ae6358fc3a5f127c91",
+   "prompts/view_schema.md": "1db179d7abe73cb3cdc7de725d207507cd657da0861c4ba333db095b27c72329"
+  },
+  "provider_protocols": {
+   "prompts/repair.md": "e494c2c2636c0ef4e55505e21545a4fdddc113914acfe55f6b60864d171d2e17",
+   "provider_http.py": "b33f8b20e72b146cb3a87636c96726ff611066aeca725eaceb644725697d1b83"
+  },
+  "questions": {
+   "questions/dev.json": "81cbf4aea3fe32288b4d4b41abd3d8849d9189cac0f00766c31bafc944950f0f",
+   "questions/heldout.json": "663763b34c5553f73506aa025f7756ca60b802053c7e42d5a44083f4eb7e5b00"
+  },
+  "registry": {
+   "controls.json": "172e0c88bc2ee330d6f54da80a0291f1065b9ceabf444b51e80f55aeddbea92a"
+  },
+  "run_plan": {
+   "run_plan.json": "82397049d1c5ab3bb82b17eb8815412691fa75526432fcc32895b17980c6c578"
+  },
+  "runner": {
+   "diagnose.py": "180b543cdf2bc8842f711b6514f681cb7a1025fa106e1fb1710e99d50b53f1ee",
+   "execution.py": "be9eba091e8b18f0632a2d91b9188ba450dd71f1e138dda0fcda9928a462a925",
+   "load_sqlite.py": "2618ed4344c7987f1f9eeddef2c1f6e3a135cfc920a03405b09c37812941c710",
+   "providers.py": "9ccab07f10a071f262fd1f2ec4c604d444c167a3b1e6eb350f4b3b56f1bee726",
+   "request_costs.py": "5f69b960c9665d7d6712b2838025d1f3f801b3f582007dd2814c627d6116c798",
+   "rule_update.py": "efd679d751bdfec32194f9d59fca687eab6ddeba342442e9439174e7e00a0d29",
+   "run.py": "6b8eca16d53243de28ba267bd14430d03773c4551533788a14e41d8cf96cf9e0",
+   "runner.py": "1065ccf6cbf4c81de4388350407aa5f45921decb499cddf6aa55f5dbc79b86df"
+  },
+  "scorer": {
+   "docs/grading.md": "fef433dbf028f762e0fe433df523e71d5320e4907826a75784c5280bfe4da39e",
+   "gate.py": "e7a13266a554092f31637f5cff88e46ed06ba92b4ce1d08aa2f688da5b7069af",
+   "grading_packets.py": "2717b07c7b885fa50f823c0de36072830c6d1e10610306aa9a5cf7a1951c136b",
+   "reconcile.py": "f9b230a2573e9845ec47f2f71a28de77026c82d61c9960502233b1f0129cea77",
+   "reference.py": "0ca94194bf58b89bbe2ee95e9bb0d725e024c42a8f161a4ced7c78134ef82045",
+   "rules.py": "664bb8b588301efd4102917ce2395a803ef1ad9899bdc37025353fa7cb64a132",
+   "scoring.py": "f23ce809b9bffbdefdcfdb5c8d8a2921293da9bf4070ef4d5e64b9460daf9107",
+   "vocab.py": "1f34fc49d9662999fbb0a30d848c77c42949d825411264efc0f353c7330dd0c2"
+  },
+  "views": {
+   "views.sql": "b140012408dcf0583bbfec6f41f5b77d7fc3b1fc0c26a16d212d653c90bc754f"
+  }
+ },
+ "format": 1,
+ "gate_settings": {
+  "live": "exact",
+  "sweep": [
+   "exact",
+   "rel 0.001",
+   "rel 0.005",
+   "rel 0.01",
+   "rel 0.02",
+   "pp 0.1",
+   "pp 0.5",
+   "pp 1",
+   "pp 2"
+  ]
+ }
+}

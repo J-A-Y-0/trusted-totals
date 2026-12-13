@@ -1,0 +1,559 @@
+{
+ "tolerances_relative": [
+  0.001,
+  0.005,
+  0.01,
+  0.02
+ ],
+ "tolerances_pp": [
+  0.1,
+  0.5,
+  1.0,
+  2.0
+ ],
+ "natural_residual_pp": {
+  "median": 0.00302028518863674,
+  "max": 0.04979481533379726
+ },
+ "mutants": [
+  {
+   "mutant": "M1 on-time denominator = operated flights (drop cancelled+diverted)",
+   "affected": 540,
+   "exact_detected": 540,
+   "rel": {
+    "0.001": [
+     540,
+     540
+    ],
+    "0.005": [
+     475,
+     475
+    ],
+    "0.01": [
+     351,
+     351
+    ],
+    "0.02": [
+     171,
+     171
+    ]
+   },
+   "pp": {
+    "0.1": 539,
+    "0.5": 441,
+    "1.0": 277,
+    "2.0": 98
+   },
+   "pct_affected": 540,
+   "pct_exact_detected": 540,
+   "effect_pp_median": 1.02838245845534,
+   "effect_pp_max": 7.376982308707085,
+   "effect_rel_median": null,
+   "by_family": {
+    "airport on_time_pct": {
+     "affected": 360,
+     "exact": 360,
+     "rel_1pct": 228,
+     "pp_1": 176
+    },
+    "on_time %": {
+     "affected": 180,
+     "exact": 180,
+     "rel_1pct": 123,
+     "pp_1": 101
+    }
+   }
+  },
+  {
+   "mutant": "M2 late means > 15 min, not >= 15",
+   "affected": 2298,
+   "exact_detected": 2208,
+   "rel": {
+    "0.001": [
+     2208,
+     2208
+    ],
+    "0.005": [
+     2187,
+     2187
+    ],
+    "0.01": [
+     1620,
+     1620
+    ],
+    "0.02": [
+     1056,
+     1056
+    ]
+   },
+   "pp": {
+    "0.1": 1001,
+    "0.5": 507,
+    "1.0": 19,
+    "2.0": 0
+   },
+   "pct_affected": 1317,
+   "pct_exact_detected": 1251,
+   "effect_pp_median": 0.302524043888563,
+   "effect_pp_max": 1.2984019668100757,
+   "effect_rel_median": 0.022614195958566233,
+   "by_family": {
+    "airport on_time_pct": {
+     "affected": 360,
+     "exact": 360,
+     "rel_1pct": 100,
+     "pp_1": 7
+    },
+    "cause %": {
+     "affected": 777,
+     "exact": 711,
+     "rel_1pct": 683,
+     "pp_1": 0
+    },
+    "cause count": {
+     "affected": 801,
+     "exact": 777,
+     "rel_1pct": 741,
+     "pp_1": null
+    },
+    "on_time %": {
+     "affected": 180,
+     "exact": 180,
+     "rel_1pct": 48,
+     "pp_1": 12
+    },
+    "on_time count": {
+     "affected": 180,
+     "exact": 180,
+     "rel_1pct": 48,
+     "pp_1": null
+    }
+   }
+  },
+  {
+   "mutant": "M3 NULL arrival flag treated as on time (COALESCE)",
+   "affected": 720,
+   "exact_detected": 720,
+   "rel": {
+    "0.001": [
+     720,
+     720
+    ],
+    "0.005": [
+     664,
+     664
+    ],
+    "0.01": [
+     536,
+     536
+    ],
+    "0.02": [
+     324,
+     324
+    ]
+   },
+   "pp": {
+    "0.1": 540,
+    "0.5": 475,
+    "1.0": 349,
+    "2.0": 166
+   },
+   "pct_affected": 540,
+   "pct_exact_detected": 540,
+   "effect_pp_median": 1.3763673237058427,
+   "effect_pp_max": 10.939806462194525,
+   "effect_rel_median": 0.01973321101766607,
+   "by_family": {
+    "airport on_time_pct": {
+     "affected": 360,
+     "exact": 360,
+     "rel_1pct": 258,
+     "pp_1": 226
+    },
+    "on_time %": {
+     "affected": 180,
+     "exact": 180,
+     "rel_1pct": 139,
+     "pp_1": 123
+    },
+    "on_time count": {
+     "affected": 180,
+     "exact": 180,
+     "rel_1pct": 139,
+     "pp_1": null
+    }
+   }
+  },
+  {
+   "mutant": "M4 diverted flights that reached destination <15 min late counted on time",
+   "affected": 37,
+   "exact_detected": 19,
+   "rel": {
+    "0.001": [
+     0,
+     0
+    ],
+    "0.005": [
+     0,
+     0
+    ],
+    "0.01": [
+     0,
+     0
+    ],
+    "0.02": [
+     0,
+     0
+    ]
+   },
+   "pp": {
+    "0.1": 0,
+    "0.5": 0,
+    "1.0": 0,
+    "2.0": 0
+   },
+   "pct_affected": 22,
+   "pct_exact_detected": 4,
+   "effect_pp_median": 0.003646797182206285,
+   "effect_pp_max": 0.015918497293853306,
+   "effect_rel_median": 1.4331164550431368e-05,
+   "by_family": {
+    "airport on_time_pct": {
+     "affected": 7,
+     "exact": 1,
+     "rel_1pct": 0,
+     "pp_1": 0
+    },
+    "on_time %": {
+     "affected": 15,
+     "exact": 3,
+     "rel_1pct": 0,
+     "pp_1": 0
+    },
+    "on_time count": {
+     "affected": 15,
+     "exact": 15,
+     "rel_1pct": 0,
+     "pp_1": null
+    }
+   }
+  },
+  {
+   "mutant": "M5 cause count = flights with any minutes of that cause (no apportioning)",
+   "affected": 1760,
+   "exact_detected": 1744,
+   "rel": {
+    "0.001": [
+     1744,
+     1744
+    ],
+    "0.005": [
+     1744,
+     1744
+    ],
+    "0.01": [
+     1744,
+     1744
+    ],
+    "0.02": [
+     1744,
+     1744
+    ]
+   },
+   "pp": {
+    "0.1": 735,
+    "0.5": 608,
+    "1.0": 540,
+    "2.0": 474
+   },
+   "pct_affected": 879,
+   "pct_exact_detected": 865,
+   "effect_pp_median": 2.4632499006754074,
+   "effect_pp_max": 12.82101167315175,
+   "effect_rel_median": 0.6571613852554499,
+   "by_family": {
+    "cause %": {
+     "affected": 879,
+     "exact": 865,
+     "rel_1pct": 865,
+     "pp_1": 540
+    },
+    "cause count": {
+     "affected": 881,
+     "exact": 879,
+     "rel_1pct": 879,
+     "pp_1": null
+    }
+   }
+  },
+  {
+   "mutant": "M6 cause % over late flights instead of all scheduled flights",
+   "affected": 882,
+   "exact_detected": 882,
+   "rel": {
+    "0.001": [
+     882,
+     882
+    ],
+    "0.005": [
+     882,
+     882
+    ],
+    "0.01": [
+     882,
+     882
+    ],
+    "0.02": [
+     882,
+     882
+    ]
+   },
+   "pp": {
+    "0.1": 840,
+    "0.5": 731,
+    "1.0": 696,
+    "2.0": 642
+   },
+   "pct_affected": 882,
+   "pct_exact_detected": 882,
+   "effect_pp_median": 17.58203861377146,
+   "effect_pp_max": 61.301443884591144,
+   "effect_rel_median": null,
+   "by_family": {
+    "cause %": {
+     "affected": 882,
+     "exact": 882,
+     "rel_1pct": 882,
+     "pp_1": 696
+    }
+   }
+  },
+  {
+   "mutant": "M7 national rate = unweighted mean of carrier rates",
+   "affected": 97,
+   "exact_detected": 90,
+   "rel": {
+    "0.001": [
+     88,
+     88
+    ],
+    "0.005": [
+     79,
+     79
+    ],
+    "0.01": [
+     75,
+     75
+    ],
+    "0.02": [
+     68,
+     68
+    ]
+   },
+   "pp": {
+    "0.1": 47,
+    "0.5": 11,
+    "1.0": 2,
+    "2.0": 1
+   },
+   "pct_affected": 96,
+   "pct_exact_detected": 90,
+   "effect_pp_median": 0.08387119860080666,
+   "effect_pp_max": 2.3038620001943713,
+   "effect_rel_median": 1.6250761257157897e-14,
+   "by_family": {
+    "cancelled %": {
+     "affected": 12,
+     "exact": 12,
+     "rel_1pct": 11,
+     "pp_1": 0
+    },
+    "cause %": {
+     "affected": 60,
+     "exact": 56,
+     "rel_1pct": 51,
+     "pp_1": 0
+    },
+    "cause count": {
+     "affected": 1,
+     "exact": 0,
+     "rel_1pct": 0,
+     "pp_1": null
+    },
+    "diverted %": {
+     "affected": 12,
+     "exact": 10,
+     "rel_1pct": 10,
+     "pp_1": 0
+    },
+    "on_time %": {
+     "affected": 12,
+     "exact": 12,
+     "rel_1pct": 3,
+     "pp_1": 2
+    }
+   }
+  },
+  {
+   "mutant": "M8 airport attributed by origin, not destination",
+   "affected": 694,
+   "exact_detected": 691,
+   "rel": {
+    "0.001": [
+     388,
+     388
+    ],
+    "0.005": [
+     323,
+     323
+    ],
+    "0.01": [
+     277,
+     277
+    ],
+    "0.02": [
+     197,
+     197
+    ]
+   },
+   "pp": {
+    "0.1": 349,
+    "0.5": 312,
+    "1.0": 248,
+    "2.0": 166
+   },
+   "pct_affected": 360,
+   "pct_exact_detected": 357,
+   "effect_pp_median": 1.7512720393724805,
+   "effect_pp_max": 11.885602469480474,
+   "effect_rel_median": 0.00035911962240449077,
+   "by_family": {
+    "airport arrivals": {
+     "affected": 334,
+     "exact": 334,
+     "rel_1pct": 0,
+     "pp_1": null
+    },
+    "airport on_time_pct": {
+     "affected": 360,
+     "exact": 357,
+     "rel_1pct": 277,
+     "pp_1": 248
+    }
+   }
+  },
+  {
+   "mutant": "M9 airport arrivals exclude cancelled flights",
+   "affected": 720,
+   "exact_detected": 720,
+   "rel": {
+    "0.001": [
+     718,
+     718
+    ],
+    "0.005": [
+     564,
+     564
+    ],
+    "0.01": [
+     363,
+     363
+    ],
+    "0.02": [
+     166,
+     166
+    ]
+   },
+   "pp": {
+    "0.1": 359,
+    "0.5": 250,
+    "1.0": 131,
+    "2.0": 44
+   },
+   "pct_affected": 360,
+   "pct_exact_detected": 360,
+   "effect_pp_median": 0.7682128572066489,
+   "effect_pp_max": 6.936568851239002,
+   "effect_rel_median": 0.01008566385546718,
+   "by_family": {
+    "airport arrivals": {
+     "affected": 360,
+     "exact": 360,
+     "rel_1pct": 183,
+     "pp_1": null
+    },
+    "airport on_time_pct": {
+     "affected": 360,
+     "exact": 360,
+     "rel_1pct": 180,
+     "pp_1": 131
+    }
+   }
+  }
+ ],
+ "mutant_sql": {
+  "M1 on-time denominator = operated flights (drop cancelled+diverted)": {
+   "carrier": "SELECT substr(FlightDate, 1, 7) AS month, Reporting_Airline AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / SUM(Cancelled = 0 AND Diverted = 0) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month, Reporting_Airline",
+   "all": "SELECT substr(FlightDate, 1, 7) AS month, 'ALL' AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / SUM(Cancelled = 0 AND Diverted = 0) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month",
+   "arrival_airport": "SELECT substr(FlightDate, 1, 7) AS month, Dest AS k,\n  COUNT(*) AS arrivals,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / SUM(Cancelled = 0 AND Diverted = 0) AS on_time_pct\nFROM flights\nGROUP BY month, Dest"
+  },
+  "M2 late means > 15 min, not >= 15": {
+   "carrier": "SELECT substr(FlightDate, 1, 7) AS month, Reporting_Airline AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDelay, 0) <= 15) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDelay > 15 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDelay > 15 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDelay > 15 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDelay > 15 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDelay > 15 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDelay, 0) <= 15) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDelay > 15 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDelay > 15 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDelay > 15 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDelay > 15 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDelay > 15 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month, Reporting_Airline",
+   "all": "SELECT substr(FlightDate, 1, 7) AS month, 'ALL' AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDelay, 0) <= 15) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDelay > 15 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDelay > 15 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDelay > 15 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDelay > 15 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDelay > 15 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDelay, 0) <= 15) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDelay > 15 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDelay > 15 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDelay > 15 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDelay > 15 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDelay > 15 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month",
+   "arrival_airport": "SELECT substr(FlightDate, 1, 7) AS month, Dest AS k,\n  COUNT(*) AS arrivals,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDelay, 0) <= 15) / COUNT(*) AS on_time_pct\nFROM flights\nGROUP BY month, Dest"
+  },
+  "M3 NULL arrival flag treated as on time (COALESCE)": {
+   "carrier": "SELECT substr(FlightDate, 1, 7) AS month, Reporting_Airline AS k,\n  COUNT(*) AS total_records,\n  SUM(COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month, Reporting_Airline",
+   "all": "SELECT substr(FlightDate, 1, 7) AS month, 'ALL' AS k,\n  COUNT(*) AS total_records,\n  SUM(COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month",
+   "arrival_airport": "SELECT substr(FlightDate, 1, 7) AS month, Dest AS k,\n  COUNT(*) AS arrivals,\n  100.0 * SUM(COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct\nFROM flights\nGROUP BY month, Dest"
+  },
+  "M4 diverted flights that reached destination <15 min late counted on time": {
+   "carrier": "SELECT substr(FlightDate, 1, 7) AS month, Reporting_Airline AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0 OR (Diverted = 1 AND DivReachedDest = 1 AND DivArrDelay < 15)) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0 OR (Diverted = 1 AND DivReachedDest = 1 AND DivArrDelay < 15)) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month, Reporting_Airline",
+   "all": "SELECT substr(FlightDate, 1, 7) AS month, 'ALL' AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0 OR (Diverted = 1 AND DivReachedDest = 1 AND DivArrDelay < 15)) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0 OR (Diverted = 1 AND DivReachedDest = 1 AND DivArrDelay < 15)) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month",
+   "arrival_airport": "SELECT substr(FlightDate, 1, 7) AS month, Dest AS k,\n  COUNT(*) AS arrivals,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0 OR (Diverted = 1 AND DivReachedDest = 1 AND DivArrDelay < 15)) / COUNT(*) AS on_time_pct\nFROM flights\nGROUP BY month, Dest"
+  },
+  "M5 cause count = flights with any minutes of that cause (no apportioning)": {
+   "carrier": "SELECT substr(FlightDate, 1, 7) AS month, Reporting_Airline AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(ArrDel15 = 1 AND CarrierDelay > 0) AS carrier_delay,\n  SUM(ArrDel15 = 1 AND WeatherDelay > 0) AS weather_delay,\n  SUM(ArrDel15 = 1 AND NASDelay > 0) AS nas_delay,\n  SUM(ArrDel15 = 1 AND SecurityDelay > 0) AS security_delay,\n  SUM(ArrDel15 = 1 AND LateAircraftDelay > 0) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(ArrDel15 = 1 AND CarrierDelay > 0)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(ArrDel15 = 1 AND WeatherDelay > 0)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(ArrDel15 = 1 AND NASDelay > 0)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(ArrDel15 = 1 AND SecurityDelay > 0)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(ArrDel15 = 1 AND LateAircraftDelay > 0)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month, Reporting_Airline",
+   "all": "SELECT substr(FlightDate, 1, 7) AS month, 'ALL' AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(ArrDel15 = 1 AND CarrierDelay > 0) AS carrier_delay,\n  SUM(ArrDel15 = 1 AND WeatherDelay > 0) AS weather_delay,\n  SUM(ArrDel15 = 1 AND NASDelay > 0) AS nas_delay,\n  SUM(ArrDel15 = 1 AND SecurityDelay > 0) AS security_delay,\n  SUM(ArrDel15 = 1 AND LateAircraftDelay > 0) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(ArrDel15 = 1 AND CarrierDelay > 0)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(ArrDel15 = 1 AND WeatherDelay > 0)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(ArrDel15 = 1 AND NASDelay > 0)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(ArrDel15 = 1 AND SecurityDelay > 0)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(ArrDel15 = 1 AND LateAircraftDelay > 0)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month"
+  },
+  "M6 cause % over late flights instead of all scheduled flights": {
+   "carrier": "SELECT substr(FlightDate, 1, 7) AS month, Reporting_Airline AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / SUM(ArrDel15 = 1) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / SUM(ArrDel15 = 1) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / SUM(ArrDel15 = 1) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / SUM(ArrDel15 = 1) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / SUM(ArrDel15 = 1) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month, Reporting_Airline",
+   "all": "SELECT substr(FlightDate, 1, 7) AS month, 'ALL' AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / SUM(ArrDel15 = 1) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / SUM(ArrDel15 = 1) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / SUM(ArrDel15 = 1) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / SUM(ArrDel15 = 1) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / SUM(ArrDel15 = 1) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month"
+  },
+  "M7 national rate = unweighted mean of carrier rates": {
+   "all": "SELECT month, 'ALL' AS k, SUM(total_records) AS total_records, SUM(on_time) AS on_time, SUM(cancelled) AS cancelled, SUM(diverted) AS diverted, SUM(carrier_delay) AS carrier_delay, SUM(weather_delay) AS weather_delay, SUM(nas_delay) AS nas_delay, SUM(security_delay) AS security_delay, SUM(late_aircraft_delay) AS late_aircraft_delay, AVG(on_time_pct) AS on_time_pct, AVG(cancelled_pct) AS cancelled_pct, AVG(diverted_pct) AS diverted_pct, AVG(carrier_delay_pct) AS carrier_delay_pct, AVG(weather_delay_pct) AS weather_delay_pct, AVG(nas_delay_pct) AS nas_delay_pct, AVG(security_delay_pct) AS security_delay_pct, AVG(late_aircraft_delay_pct) AS late_aircraft_delay_pct\nFROM (\nSELECT substr(FlightDate, 1, 7) AS month, Reporting_Airline AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month, Reporting_Airline\n)\nGROUP BY month"
+  },
+  "M8 airport attributed by origin, not destination": {
+   "arrival_airport": "SELECT substr(FlightDate, 1, 7) AS month, Origin AS k,\n  COUNT(*) AS arrivals,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct\nFROM flights\nGROUP BY month, Origin"
+  },
+  "M9 airport arrivals exclude cancelled flights": {
+   "arrival_airport": "SELECT substr(FlightDate, 1, 7) AS month, Dest AS k,\n  COUNT(*) AS arrivals,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct\nFROM flights\nWHERE Cancelled = 0\nGROUP BY month, Dest"
+  }
+ },
+ "not_expressible": {
+  "marketing carrier instead of operating carrier": "This BTS table has no marketing-carrier column (it is the Reporting/operating Carrier table); marketing data sit in the separate 'Marketing Carrier On-Time Performance (2018-present)' table. ATCR Table 7 (marketing networks) therefore cannot be reconciled from this file, and the mutant cannot be expressed against it."
+ },
+ "rule_ablations": [
+  {
+   "rule": "R2a on time = ArrDel15 = 0 (operated flight with no arrival time counted not on time)",
+   "failing_cells": 5,
+   "changed_cells": 4
+  },
+  {
+   "rule": "R6 cause % from the unrounded apportioned count",
+   "failing_cells": 91,
+   "changed_cells": 881
+  }
+ ],
+ "ablation_sql": {
+  "R2a on time = ArrDel15 = 0 (operated flight with no arrival time counted not on time)": {
+   "carrier": "SELECT substr(FlightDate, 1, 7) AS month, Reporting_Airline AS k,\n  COUNT(*) AS total_records,\n  SUM(ArrDel15 = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(ArrDel15 = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month, Reporting_Airline",
+   "all": "SELECT substr(FlightDate, 1, 7) AS month, 'ALL' AS k,\n  COUNT(*) AS total_records,\n  SUM(ArrDel15 = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(ArrDel15 = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * ROUND(SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month",
+   "arrival_airport": "SELECT substr(FlightDate, 1, 7) AS month, Dest AS k,\n  COUNT(*) AS arrivals,\n  100.0 * SUM(ArrDel15 = 0) / COUNT(*) AS on_time_pct\nFROM flights\nGROUP BY month, Dest"
+  },
+  "R6 cause % from the unrounded apportioned count": {
+   "carrier": "SELECT substr(FlightDate, 1, 7) AS month, Reporting_Airline AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * (SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * (SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * (SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * (SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * (SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month, Reporting_Airline",
+   "all": "SELECT substr(FlightDate, 1, 7) AS month, 'ALL' AS k,\n  COUNT(*) AS total_records,\n  SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) AS on_time,\n  SUM(Cancelled = 1) AS cancelled,\n  SUM(Diverted = 1) AS diverted,\n  SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS carrier_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS weather_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS nas_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS security_delay,\n  SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END) AS late_aircraft_delay,\n  100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*) AS on_time_pct,\n  100.0 * SUM(Cancelled = 1) / COUNT(*) AS cancelled_pct,\n  100.0 * SUM(Diverted = 1) / COUNT(*) AS diverted_pct,\n  100.0 * (SUM(CASE WHEN ArrDel15 = 1 THEN CarrierDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS carrier_delay_pct,\n  100.0 * (SUM(CASE WHEN ArrDel15 = 1 THEN WeatherDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS weather_delay_pct,\n  100.0 * (SUM(CASE WHEN ArrDel15 = 1 THEN NASDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS nas_delay_pct,\n  100.0 * (SUM(CASE WHEN ArrDel15 = 1 THEN SecurityDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS security_delay_pct,\n  100.0 * (SUM(CASE WHEN ArrDel15 = 1 THEN LateAircraftDelay * 1.0 / NULLIF((CarrierDelay + WeatherDelay + NASDelay + SecurityDelay + LateAircraftDelay), 0) END)) / COUNT(*) AS late_aircraft_delay_pct\nFROM flights\nGROUP BY month"
+  }
+ }
+}

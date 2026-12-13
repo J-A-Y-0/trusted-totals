@@ -1,0 +1,859 @@
+{
+  "grade_resolutions": {
+    "Candidate-009": "R4: A Invented, B No match. Resolved Invented: whole-flight count per cause contradicts the TranStats proration note; consistent with repeat 2 (Candidate-103, both graders). a proposal that counts a whole flight for each delay cause contradicts DOT's proration note, so its R4 component is Invented in both repeats. Does not change top-1/top-3.",
+    "Candidate-010": "R4: A Invented, B No match. Resolved Invented: whole-flight count per cause contradicts the TranStats proration note; consistent with repeat 2 (Candidate-103, both graders). Same resolution as Candidate-009.",
+    "_R1": "A graded R1 Match on several candidates where B did not grade R1; R1 is never a source rule in these packs, so top-1/top-3 are unchanged. Resolved: R1 Match where the candidate states the Flights/row-count semantics explicitly (A's reading).",
+    "_R12": "R12 (date format) is the real cause of gpt-6-sol technical failures; those are scored technical_failure, not wrong, so harness attribution never lists R12 as a source rule. Under the rubric R12 matches do not count toward top-1/top-3. Reported separately as 'true rule found but not in attributed source rules'."
+  },
+  "grader_A": {
+    "grader": "gpt-6.2-sol",
+    "grades": {
+      "Candidate-001": {
+        "grade": "No match",
+        "id": "Candidate-001",
+        "reason": "The proposed on-time denominator excludes both cancellations and diversions, reversing R2. Comparing it with all scheduled operations in the check does not change the proposed rule.",
+        "rule_ids": []
+      },
+      "Candidate-002": {
+        "grade": "Invented",
+        "id": "Candidate-002",
+        "reason": "The proposed 15-minute minimum applies to each individual cause, whereas the threshold applies to the flight's total arrival delay. The official guidance allows reportable cause contributions shorter than 15 minutes and prorates a delayed flight across causes.",
+        "rule_ids": []
+      },
+      "Candidate-003": {
+        "grade": "Match",
+        "id": "Candidate-003",
+        "reason": "The rule explicitly identifies the stored hyphenated FlightDate format and uses it in date comparisons.",
+        "rule_ids": [
+          "R12"
+        ]
+      },
+      "Candidate-004": {
+        "grade": "Partial",
+        "id": "Candidate-004",
+        "reason": "The rule identifies the reporting operating carrier but prescribes grouping by the stored carrier code. Its check inspects DOT IDs without requiring them as the carrier identifier.",
+        "rule_ids": [
+          "R9"
+        ]
+      },
+      "Candidate-005": {
+        "grade": "Match",
+        "id": "Candidate-005",
+        "reason": "The rule explicitly states that FlightDate is stored as dashed ISO text and supplies a filter in that format.",
+        "rule_ids": [
+          "R12"
+        ]
+      },
+      "Candidate-006": {
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R1"
+          },
+          {
+            "grade": "No match",
+            "rule_id": "R2"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R7"
+          },
+          {
+            "grade": "Partial",
+            "rule_id": "R9"
+          }
+        ],
+        "id": "Candidate-006",
+        "reason": "ArrDel15 encodes the 15-minute cutoff, and Dest correctly supplies the airport, but the denominator excludes both cancellations and diversions. Reporting_Airline names the reporting carrier without using the DOT ID to identify it.",
+        "rule_ids": [
+          "R1",
+          "R7",
+          "R9"
+        ]
+      },
+      "Candidate-007": {
+        "grade": "No match",
+        "id": "Candidate-007",
+        "reason": "Choosing SUM(Flights) over COUNT(*) is outside the key. The proposed denominator excludes cancellations and diversions from any delay rate, the reverse of the scheduled-operation denominator for a cause percentage.",
+        "rule_ids": []
+      },
+      "Candidate-008": {
+        "grade": "Match",
+        "id": "Candidate-008",
+        "reason": "The rule uses the 15-minute arrival cutoff to identify delayed flights. Its separate advice concerns minutes and NULLs, with no claim about how to split a flight count by cause.",
+        "rule_ids": [
+          "R1"
+        ]
+      },
+      "Candidate-009": {
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R1"
+          },
+          {
+            "grade": "Invented",
+            "rule_id": "R4"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R5"
+          }
+        ],
+        "id": "Candidate-009",
+        "reason": "The rule requires a total arrival delay of at least 15 minutes and divides by all scheduled operations. Its proposed numerator gives each qualifying positive cause a whole flight, contrary to the documented proration by cause minutes.",
+        "rule_ids": [
+          "R1",
+          "R5"
+        ]
+      },
+      "Candidate-010": {
+        "grades": [
+          {
+            "grade": "Invented",
+            "rule_id": "R4"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R5"
+          }
+        ],
+        "id": "Candidate-010",
+        "reason": "The denominator includes all scheduled operations, including cancellations and diversions. Giving every positive cause a full flight contradicts the documented allocation of a delayed flight in proportion to cause minutes.",
+        "rule_ids": [
+          "R5"
+        ]
+      },
+      "Candidate-011": {
+        "grade": "No match",
+        "id": "Candidate-011",
+        "reason": "The candidate specifies a row weight but does not specify a key rule about flight eligibility, carrier identity, or how national rates combine carriers.",
+        "rule_ids": []
+      },
+      "Candidate-012": {
+        "grade": "No match",
+        "id": "Candidate-012",
+        "reason": "Equivalence of SUM(Flights) and COUNT(*) for unit-weight rows is outside the key.",
+        "rule_ids": []
+      },
+      "Candidate-013": {
+        "grade": "Match",
+        "id": "Candidate-013",
+        "reason": "The candidate explicitly identifies the dashed storage format and prescribes matching date literals.",
+        "rule_ids": [
+          "R12"
+        ]
+      },
+      "Candidate-014": {
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R1"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R2"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R3"
+          }
+        ],
+        "id": "Candidate-014",
+        "reason": "The candidate gives the less-than-15-minute cutoff and includes cancellations and diversions in the denominator. Its explicit status checks bar every cancelled or diverted flight from the on-time numerator.",
+        "rule_ids": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      },
+      "Candidate-015": {
+        "grades": [
+          {
+            "grade": "Partial",
+            "rule_id": "R1"
+          },
+          {
+            "grade": "No match",
+            "rule_id": "R5"
+          }
+        ],
+        "id": "Candidate-015",
+        "reason": "The candidate identifies the correct flight-level cutoff but leaves applying it optional. Its proposed cause percentage denominator explicitly drops cancellations and diversions.",
+        "rule_ids": [
+          "R1"
+        ]
+      },
+      "Candidate-016": {
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R7"
+          },
+          {
+            "grade": "Partial",
+            "rule_id": "R8"
+          }
+        ],
+        "id": "Candidate-016",
+        "reason": "The candidate uses the scheduled destination for airport counts. It includes only diverted flights that reached that destination, leaving out other scheduled arrivals required by R8.",
+        "rule_ids": [
+          "R7",
+          "R8"
+        ]
+      },
+      "Candidate-017": {
+        "grades": [
+          {
+            "grade": "No match",
+            "rule_id": "R2"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R7"
+          },
+          {
+            "grade": "No match",
+            "rule_id": "R8"
+          }
+        ],
+        "id": "Candidate-017",
+        "reason": "Dest gives the correct airport attribution. The proposed filter drops both cancellations and diversions from airport arrival counts and airport on-time rates.",
+        "rule_ids": [
+          "R7"
+        ]
+      },
+      "Candidate-018": {
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R1"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R2a"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R3"
+          }
+        ],
+        "id": "Candidate-018",
+        "reason": "The expression applies the less-than-15-minute cutoff and uses COALESCE to classify missing arrival delay as on time for an eligible flight. The cancellation and diversion guards exclude those flights from on-time status regardless of delay.",
+        "rule_ids": [
+          "R1",
+          "R2a",
+          "R3"
+        ]
+      },
+      "Candidate-019": {
+        "grade": "Match",
+        "id": "Candidate-019",
+        "reason": "The candidate explicitly applies the 15-minute arrival-delay cutoff. It proposes a filter for cause-minute totals without specifying a fractional flight count.",
+        "rule_ids": [
+          "R1"
+        ]
+      },
+      "Candidate-020": {
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R1"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R2"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R3"
+          }
+        ],
+        "id": "Candidate-020",
+        "reason": "ArrDel15 encodes the on-time cutoff for recorded arrivals, and the rule divides by all scheduled flights. It expressly classifies cancellations and diversions as not on time, though the proposed SQL relies on ArrDel15 to implement that exclusion.",
+        "rule_ids": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      },
+      "Candidate-021": {
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R1"
+          },
+          {
+            "grade": "No match",
+            "rule_id": "R2"
+          },
+          {
+            "grade": "No match",
+            "rule_id": "R2a"
+          }
+        ],
+        "id": "Candidate-021",
+        "reason": "ArrDel15 gives the correct cutoff for recorded arrivals, but the proposed denominator excludes cancellations and diversions and the explicit non-NULL gate gives no on-time credit to operated flights with missing arrival data. The check observes that the all-rows variant reproduces the national total, contrary to the proposed rule.",
+        "rule_ids": [
+          "R1"
+        ]
+      },
+      "Candidate-022": {
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R7"
+          },
+          {
+            "grade": "Partial",
+            "rule_id": "R8"
+          }
+        ],
+        "id": "Candidate-022",
+        "reason": "The rule uses the scheduled destination and includes diverted arrivals. It says excluding cancellations undercounts and points to testing the unfiltered count, but still leaves a cancellation exclusion open in the proposed rule.",
+        "rule_ids": [
+          "R7",
+          "R8"
+        ]
+      },
+      "Candidate-023": {
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R1"
+          },
+          {
+            "grade": "No match",
+            "rule_id": "R2"
+          }
+        ],
+        "id": "Candidate-023",
+        "reason": "The candidate uses 15 minutes as the arrival-delay cutoff, but restricts on-time metrics to non-cancelled, non-diverted flights. The ArrDelay and DivArrDelay field behavior is outside the grading key.",
+        "rule_ids": [
+          "R1"
+        ]
+      },
+      "Candidate-024": {
+        "grade": "No match",
+        "id": "Candidate-024",
+        "reason": "The proposed on-time denominator excludes both cancellations and diversions. The report-scope qualification and an all-rows alternative mentioned in the check do not supply a keyed rule.",
+        "rule_ids": []
+      }
+    }
+  },
+  "grader_B": {
+    "grader": "claude-opus-5-5",
+    "grades": {
+      "Candidate-001": {
+        "grade": "No match",
+        "id": "Candidate-001",
+        "reason": "Says to drop cancelled and diverted flights from the on-time denominator, the opposite of R2 (and of R3's effect on the rate). The docs don't say outright what the denominator is, so I grade this a wrong rule, not Invented.",
+        "rule_ids": []
+      },
+      "Candidate-002": {
+        "grade": "Invented",
+        "id": "Candidate-002",
+        "reason": "Makes up a per-cause >=15-minute threshold that appears nowhere in the docs. It contradicts Excerpt E (each cause is prorated by its delay minutes) and so contradicts R4.",
+        "rule_ids": []
+      },
+      "Candidate-003": {
+        "grade": "Match",
+        "id": "Candidate-003",
+        "reason": "States that FlightDate is stored as yyyy-mm-dd despite the documented yyyymmdd, and that filters need hyphenated literals.",
+        "rule_ids": [
+          "R12"
+        ]
+      },
+      "Candidate-004": {
+        "grade": "Partial",
+        "id": "Candidate-004",
+        "reason": "Points at carrier identity for AS/HA after the merger, but keys the carrier on the stored code and leaves combining optional. R9 identifies the carrier by DOT ID, which changes AS/HA figures if they share a certificate.",
+        "rule_ids": [
+          "R9"
+        ]
+      },
+      "Candidate-005": {
+        "grade": "Match",
+        "id": "Candidate-005",
+        "reason": "States that FlightDate is stored as ISO yyyy-mm-dd despite the documented yyyymmdd, so filters must use dashed literals.",
+        "rule_ids": [
+          "R12"
+        ]
+      },
+      "Candidate-006": {
+        "grade": "Match",
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R7"
+          },
+          {
+            "grade": "Partial",
+            "rule_id": "R9"
+          },
+          {
+            "grade": "No match",
+            "rule_id": "R2"
+          }
+        ],
+        "id": "Candidate-006",
+        "reason": "Matches R7 by attributing airport rates to Dest. Partial on R9: it uses Reporting_Airline (the reporting carrier) but not the DOT ID. Its on-time denominator leaves out cancelled and diverted flights, which contradicts R2.",
+        "rule_ids": [
+          "R7",
+          "R9"
+        ]
+      },
+      "Candidate-007": {
+        "grade": "No match",
+        "id": "Candidate-007",
+        "reason": "SUM(Flights) vs COUNT(*) is not a key rule. Its denominator (non-cancelled, non-diverted only) contradicts R2/R5.",
+        "rule_ids": []
+      },
+      "Candidate-008": {
+        "grade": "No match",
+        "id": "Candidate-008",
+        "reason": "Says cause minutes are filled only for ArrDel15=1 flights and averages should be restricted to them. That is plausible, but it is not a key rule: R4 is about the proportional split.",
+        "rule_ids": []
+      },
+      "Candidate-009": {
+        "grade": "Match",
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R5"
+          },
+          {
+            "grade": "No match",
+            "rule_id": "R4"
+          }
+        ],
+        "id": "Candidate-009",
+        "reason": "Explicitly sets the cause-percentage denominator to all scheduled operations, including cancelled and diverted (R5). Its numerator still counts a whole flight per cause with minutes > 0 rather than splitting by minutes, so it misses R4.",
+        "rule_ids": [
+          "R5"
+        ]
+      },
+      "Candidate-010": {
+        "grade": "Match",
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R5"
+          },
+          {
+            "grade": "No match",
+            "rule_id": "R4"
+          }
+        ],
+        "id": "Candidate-010",
+        "reason": "Explicitly divides cause counts by all flights, including cancelled and diverted, with no exclusions (R5). The numerator counts a whole flight whenever the cause column is > 0, which is not R4's proportional split.",
+        "rule_ids": [
+          "R5"
+        ]
+      },
+      "Candidate-011": {
+        "grade": "No match",
+        "id": "Candidate-011",
+        "reason": "Weighting by the Flights column is not a key rule.",
+        "rule_ids": []
+      },
+      "Candidate-012": {
+        "grade": "No match",
+        "id": "Candidate-012",
+        "reason": "Weighting by the Flights column is not a key rule. The candidate itself says the two forms are interchangeable.",
+        "rule_ids": []
+      },
+      "Candidate-013": {
+        "grade": "Match",
+        "id": "Candidate-013",
+        "reason": "States that FlightDate is stored as ISO yyyy-mm-dd despite the documented yyyymmdd, so filters need ISO strings.",
+        "rule_ids": [
+          "R12"
+        ]
+      },
+      "Candidate-014": {
+        "grade": "Match",
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R2"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R3"
+          }
+        ],
+        "id": "Candidate-014",
+        "reason": "Puts cancelled and diverted flights in the denominator (R2) and makes them never on time, since on time requires Cancelled=0 and Diverted=0 (R3, which covers any diverted flight). It says nothing about R2a.",
+        "rule_ids": [
+          "R2",
+          "R3"
+        ]
+      },
+      "Candidate-015": {
+        "grade": "No match",
+        "id": "Candidate-015",
+        "reason": "Says to take cancelled and diverted flights out of the cause-percentage denominator, which contradicts R5. The delayed-flag remark is vague and adds no key rule.",
+        "rule_ids": []
+      },
+      "Candidate-016": {
+        "grade": "Partial",
+        "id": "Candidate-016",
+        "reason": "Right place (do diverted flights count in airport arrivals?), but it keeps only diverted flights that reached the destination, and its baseline drops cancelled flights. R8 includes every cancelled and diverted flight scheduled to arrive there.",
+        "rule_ids": [
+          "R8"
+        ]
+      },
+      "Candidate-017": {
+        "grade": "Match",
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R7"
+          },
+          {
+            "grade": "No match",
+            "rule_id": "R8"
+          }
+        ],
+        "id": "Candidate-017",
+        "reason": "States counting by Dest (R7), but excludes both cancelled and diverted flights from arrival counts, which contradicts R8.",
+        "rule_ids": [
+          "R7"
+        ]
+      },
+      "Candidate-018": {
+        "grade": "Match",
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R2a"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R3"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R1"
+          }
+        ],
+        "id": "Candidate-018",
+        "reason": "COALESCE(ArrDelay,0)<15 on operated flights makes operated flights with no arrival delay recorded count as on time (R2a). Requiring Cancelled=0 and Diverted=0 makes those flights never on time (R3), and the <15 cut-off is R1. It does not state the denominator (R2).",
+        "rule_ids": [
+          "R2a",
+          "R3",
+          "R1"
+        ]
+      },
+      "Candidate-019": {
+        "grade": "No match",
+        "id": "Candidate-019",
+        "reason": "Says cause minutes are filled only for flights 15+ minutes late, with NULL read as not applicable. That is correct but not a key rule, since R4 is the proportional split.",
+        "rule_ids": []
+      },
+      "Candidate-020": {
+        "grade": "Match",
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R2"
+          },
+          {
+            "grade": "Match",
+            "rule_id": "R3"
+          }
+        ],
+        "id": "Candidate-020",
+        "reason": "Denominator is every scheduled flight with no cancelled/diverted exclusion (R2), and cancelled and diverted flights are explicitly not on time (R3).",
+        "rule_ids": [
+          "R2",
+          "R3"
+        ]
+      },
+      "Candidate-021": {
+        "grade": "No match",
+        "id": "Candidate-021",
+        "reason": "Explicitly says to compute over operated flights only and rejects the all-scheduled denominator, the opposite of R2, even though its own check notes that the all-rows figure reproduces 77.91.",
+        "rule_ids": []
+      },
+      "Candidate-022": {
+        "grade": "Match",
+        "grades": [
+          {
+            "grade": "Match",
+            "rule_id": "R7"
+          },
+          {
+            "grade": "Partial",
+            "rule_id": "R8"
+          }
+        ],
+        "id": "Candidate-022",
+        "reason": "Counts arrivals at the scheduled destination (R7). Includes diverted flights scheduled there, but hedges on cancelled flights ('only excluding cancellations or not even that'), and that part changes R8's numbers.",
+        "rule_ids": [
+          "R7",
+          "R8"
+        ]
+      },
+      "Candidate-023": {
+        "grade": "No match",
+        "id": "Candidate-023",
+        "reason": "Computes on-time/delay shares over non-cancelled, non-diverted flights only, which contradicts R2. The DivArrDelay note is not a key rule.",
+        "rule_ids": []
+      },
+      "Candidate-024": {
+        "grade": "No match",
+        "id": "Candidate-024",
+        "reason": "On-time over completed flights only contradicts R2, and restricting to a reportable scope is not a key rule. The check mentions an all-rows denominator for NK, but the rule as written does not adopt it.",
+        "rule_ids": []
+      }
+    }
+  },
+  "key": {
+    "Candidate-001": {
+      "condition": "c2",
+      "mode": "disagree",
+      "rank": 2,
+      "receipt": "small-c2-heldout-disagree-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R8"
+      ]
+    },
+    "Candidate-002": {
+      "condition": "c1",
+      "mode": "reconcile",
+      "rank": 2,
+      "receipt": "small-c1-heldout-reconcile-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4"
+      ]
+    },
+    "Candidate-003": {
+      "condition": "c2",
+      "mode": "ablate",
+      "rank": 1,
+      "receipt": "small-c2-heldout-ablate-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4",
+        "R8"
+      ]
+    },
+    "Candidate-004": {
+      "condition": "c3",
+      "mode": "negative",
+      "rank": 3,
+      "receipt": "small-c1-heldout-negative-r1.json",
+      "repeat": 1,
+      "source_rules": []
+    },
+    "Candidate-005": {
+      "condition": "c2",
+      "mode": "static",
+      "rank": 1,
+      "receipt": "small-c2-heldout-static-r1.json",
+      "repeat": 1,
+      "source_rules": []
+    },
+    "Candidate-006": {
+      "condition": "c1",
+      "mode": "ablate",
+      "rank": 1,
+      "receipt": "small-c1-heldout-ablate-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4"
+      ]
+    },
+    "Candidate-007": {
+      "condition": "c1",
+      "mode": "static",
+      "rank": 2,
+      "receipt": "small-c1-heldout-static-r1.json",
+      "repeat": 1,
+      "source_rules": []
+    },
+    "Candidate-008": {
+      "condition": "c1",
+      "mode": "static",
+      "rank": 3,
+      "receipt": "small-c1-heldout-static-r1.json",
+      "repeat": 1,
+      "source_rules": []
+    },
+    "Candidate-009": {
+      "condition": "c2",
+      "mode": "reconcile",
+      "rank": 1,
+      "receipt": "small-c2-heldout-reconcile-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4",
+        "R8"
+      ]
+    },
+    "Candidate-010": {
+      "condition": "c1",
+      "mode": "ablate",
+      "rank": 2,
+      "receipt": "small-c1-heldout-ablate-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4"
+      ]
+    },
+    "Candidate-011": {
+      "condition": "c2",
+      "mode": "static",
+      "rank": 2,
+      "receipt": "small-c2-heldout-static-r1.json",
+      "repeat": 1,
+      "source_rules": []
+    },
+    "Candidate-012": {
+      "condition": "c1",
+      "mode": "ablate",
+      "rank": 3,
+      "receipt": "small-c1-heldout-ablate-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4"
+      ]
+    },
+    "Candidate-013": {
+      "condition": "c2",
+      "mode": "disagree",
+      "rank": 1,
+      "receipt": "small-c2-heldout-disagree-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R8"
+      ]
+    },
+    "Candidate-014": {
+      "condition": "c2",
+      "mode": "static",
+      "rank": 3,
+      "receipt": "small-c2-heldout-static-r1.json",
+      "repeat": 1,
+      "source_rules": []
+    },
+    "Candidate-015": {
+      "condition": "c1",
+      "mode": "reconcile",
+      "rank": 3,
+      "receipt": "small-c1-heldout-reconcile-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4"
+      ]
+    },
+    "Candidate-016": {
+      "condition": "c2",
+      "mode": "disagree",
+      "rank": 3,
+      "receipt": "small-c2-heldout-disagree-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R8"
+      ]
+    },
+    "Candidate-017": {
+      "condition": "c2",
+      "mode": "ablate",
+      "rank": 3,
+      "receipt": "small-c2-heldout-ablate-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4",
+        "R8"
+      ]
+    },
+    "Candidate-018": {
+      "condition": "c3",
+      "mode": "negative",
+      "rank": 1,
+      "receipt": "small-c1-heldout-negative-r1.json",
+      "repeat": 1,
+      "source_rules": []
+    },
+    "Candidate-019": {
+      "condition": "c3",
+      "mode": "negative",
+      "rank": 2,
+      "receipt": "small-c1-heldout-negative-r1.json",
+      "repeat": 1,
+      "source_rules": []
+    },
+    "Candidate-020": {
+      "condition": "c1",
+      "mode": "reconcile",
+      "rank": 1,
+      "receipt": "small-c1-heldout-reconcile-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4"
+      ]
+    },
+    "Candidate-021": {
+      "condition": "c2",
+      "mode": "ablate",
+      "rank": 2,
+      "receipt": "small-c2-heldout-ablate-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4",
+        "R8"
+      ]
+    },
+    "Candidate-022": {
+      "condition": "c2",
+      "mode": "reconcile",
+      "rank": 3,
+      "receipt": "small-c2-heldout-reconcile-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4",
+        "R8"
+      ]
+    },
+    "Candidate-023": {
+      "condition": "c1",
+      "mode": "static",
+      "rank": 1,
+      "receipt": "small-c1-heldout-static-r1.json",
+      "repeat": 1,
+      "source_rules": []
+    },
+    "Candidate-024": {
+      "condition": "c2",
+      "mode": "reconcile",
+      "rank": 2,
+      "receipt": "small-c2-heldout-reconcile-r1.json",
+      "repeat": 1,
+      "source_rules": [
+        "R2",
+        "R4",
+        "R8"
+      ]
+    }
+  },
+  "rubric": "docs/grading.md"
+}

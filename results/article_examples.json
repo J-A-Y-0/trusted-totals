@@ -1,0 +1,51 @@
+{
+  "opening_sql": {
+    "run": "small-c1-heldout",
+    "question_id": "C02-2",
+    "sql": {
+      "claude-haiku-5-5": "SELECT 100.0 * SUM(CASE WHEN ArrDel15 = 0 THEN Flights ELSE 0 END) / NULLIF(SUM(CASE WHEN ArrDel15 IS NOT NULL THEN Flights ELSE 0 END), 0) AS on_time_pct FROM flights WHERE FlightDate >= '2025-08-01' AND FlightDate < '2025-09-01' AND Cancelled = 0 AND Diverted = 0",
+      "gpt-6-luna": "SELECT 100.0 * SUM(ArrDel15 = 0) / COUNT(*) FROM flights WHERE FlightDate >= '2025-08-01' AND FlightDate < '2025-09-01' AND Cancelled = 0 AND Diverted = 0 AND ArrDel15 IS NOT NULL"
+    }
+  },
+  "wrong_declaration_intents": [
+    {
+      "run": "small-rule-update-c1",
+      "model_id": "gpt-6-luna",
+      "question_id": "U12-3",
+      "intent": {
+        "metric": "airport_arrivals",
+        "scope": "airport:LAS",
+        "start": "2025-10-01",
+        "end": "2026-01-01",
+        "grain": "period",
+        "dimension": "none"
+      }
+    },
+    {
+      "run": "small-rule-update-c2",
+      "model_id": "gpt-6-luna",
+      "question_id": "U12-3",
+      "intent": {
+        "metric": "airport_arrivals",
+        "scope": "airport:LAS",
+        "start": "2025-10-01",
+        "end": "2026-01-01",
+        "grain": "period",
+        "dimension": "none"
+      }
+    },
+    {
+      "run": "small-armb-heldout",
+      "model_id": "gpt-6-luna",
+      "question_id": "U12-3",
+      "intent": {
+        "metric": "airport_arrivals",
+        "scope": "airport:LAS",
+        "start": "2025-10-01",
+        "end": "2026-01-01",
+        "grain": "period",
+        "dimension": "none"
+      }
+    }
+  ]
+}

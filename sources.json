@@ -1,0 +1,127 @@
+{
+  "dataset": "BTS TranStats, Reporting Carrier On-Time Performance (1987-present), prezipped monthly files",
+  "files": {
+    "2025-01": {
+      "bytes": 27108664,
+      "csv_bytes": 243177378,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_1.csv",
+      "last_modified": "Thu, 08 May 2025 14:59:27 GMT",
+      "rows": 539747,
+      "sha256": "868387dcedaef1b8d8392e608e642219fde50d594c3cf2094aec858167629ccf",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_1.zip"
+    },
+    "2025-02": {
+      "bytes": 25302583,
+      "csv_bytes": 228245475,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_2.csv",
+      "last_modified": "Wed, 28 May 2025 14:22:03 GMT",
+      "rows": 504884,
+      "sha256": "12dc8dbdb3c8b3c20d4c00a8b188196ae202f781a8760871ae502a9c733d0ecd",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_2.zip"
+    },
+    "2025-03": {
+      "bytes": 30544825,
+      "csv_bytes": 271623365,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_3.csv",
+      "last_modified": "Wed, 18 Jun 2025 14:37:56 GMT",
+      "rows": 600872,
+      "sha256": "9c80fbc2112cdbf3f0613ec2001ba019b3ad75511cd69657080736e7eda9cef4",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_3.zip"
+    },
+    "2025-04": {
+      "bytes": 29369186,
+      "csv_bytes": 264080573,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_4.csv",
+      "last_modified": "Wed, 09 Jul 2025 14:33:36 GMT",
+      "rows": 583950,
+      "sha256": "f3718431e988e2afd53a1714dfca37f67355b6fc06b02eb506bffa39300d608c",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_4.zip"
+    },
+    "2025-05": {
+      "bytes": 30830593,
+      "csv_bytes": 274325754,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_5.csv",
+      "last_modified": "Mon, 11 Aug 2025 14:35:30 GMT",
+      "rows": 605648,
+      "sha256": "17c3419d7169b313b2bc8ddd3fd57e1e2d4d959c35f2da17f6a5610d4bac7d63",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_5.zip"
+    },
+    "2025-06": {
+      "bytes": 31131411,
+      "csv_bytes": 277398709,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_6.csv",
+      "last_modified": "Thu, 11 Sep 2025 14:35:32 GMT",
+      "rows": 611575,
+      "sha256": "087b75e4e059516ca1181e58955d062f341933adb2706e5b2404ed10c9ecbdc6",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_6.zip"
+    },
+    "2025-07": {
+      "bytes": 32208704,
+      "csv_bytes": 286174102,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_7.csv",
+      "last_modified": "Tue, 14 Oct 2025 14:36:20 GMT",
+      "rows": 631428,
+      "sha256": "74309a3a734d5104b4c212390c06eb3acacff15124b9cea49ba7d69a609a0d19",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_7.zip"
+    },
+    "2025-08": {
+      "bytes": 30864245,
+      "csv_bytes": 272692924,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_8.csv",
+      "last_modified": "Fri, 12 Dec 2025 13:35:36 GMT",
+      "rows": 602378,
+      "sha256": "405668b8a807266236a635efbc1e9364abfb756db1a5c895e45abc9c7b7684f1",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_8.zip"
+    },
+    "2025-09": {
+      "bytes": 28151630,
+      "csv_bytes": 254072675,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_9.csv",
+      "last_modified": "Fri, 12 Dec 2025 13:36:50 GMT",
+      "rows": 562439,
+      "sha256": "adc722b1c14944451b20ddcdbeec69bbc092310ab8044f758b8f4b82fde8d017",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_9.zip"
+    },
+    "2025-10": {
+      "bytes": 30723803,
+      "csv_bytes": 274710359,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_10.csv",
+      "last_modified": "Tue, 13 Jan 2026 14:50:17 GMT",
+      "rows": 605844,
+      "sha256": "05d14d3fd67fa3e04b97c4d6bc7386f4a6c1cda13d2506cf0e9f0a6c620ed111",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_10.zip"
+    },
+    "2025-11": {
+      "bytes": 28847755,
+      "csv_bytes": 258071953,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_11.csv",
+      "last_modified": "Tue, 10 Feb 2026 13:16:23 GMT",
+      "rows": 570550,
+      "sha256": "6d5b68eea3ebb25f3cb2843e701a6c809b5455301b3bbd7802a20d522ed770c8",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_11.zip"
+    },
+    "2025-12": {
+      "bytes": 30337431,
+      "csv_bytes": 264519889,
+      "csv_columns": 110,
+      "csv_name": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_12.csv",
+      "last_modified": "Fri, 20 Mar 2026 12:51:57 GMT",
+      "rows": 582304,
+      "sha256": "a2af96d186bc9997fef47382b8589198281c9a722286d88f30032af8ee7dcd0f",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_12.zip"
+    }
+  },
+  "landing_page": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&QO_fu146_anzr=b0-gvzr",
+  "terms_of_use": "BTS flight records are U.S. government data. See docs/sources.md."
+}

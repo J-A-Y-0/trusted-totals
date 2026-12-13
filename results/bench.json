@@ -1,0 +1,159 @@
+{
+ "sqlite_bytes": 1015783424,
+ "typical_query_median_s": 1.3830217079957947,
+ "typical_query_max_s": 2.5462106668855995,
+ "typical_queries": {
+  "monthly flights": {
+   "sql": "SELECT strftime('%m', FlightDate) AS m, COUNT(*) FROM flights GROUP BY m",
+   "median_of_3_s": 1.8039790000766516
+  },
+  "national on-time % for July": {
+   "sql": "SELECT 100.0 * SUM(CASE WHEN ArrDel15 = 0 THEN 1 ELSE 0 END) / COUNT(*) FROM flights WHERE strftime('%Y-%m', FlightDate) = '2025-07'",
+   "median_of_3_s": 0.9433339999523014
+  },
+  "on-time % by carrier, March": {
+   "sql": "SELECT Reporting_Airline, AVG(CASE WHEN ArrDel15 = 0 THEN 100.0 ELSE 0 END) FROM flights WHERE strftime('%m', FlightDate) = '03' GROUP BY Reporting_Airline ORDER BY 2 DESC",
+   "median_of_3_s": 0.9027056250488386
+  },
+  "cancellation rate by month": {
+   "sql": "SELECT strftime('%Y-%m', FlightDate), ROUND(100.0 * SUM(Cancelled) / COUNT(*), 2) FROM flights GROUP BY 1 ORDER BY 1",
+   "median_of_3_s": 2.3200257499702275
+  },
+  "worst 10 airports by avg arrival delay, Q3": {
+   "sql": "SELECT Dest, AVG(ArrDelay) FROM flights WHERE CAST(strftime('%m', FlightDate) AS INTEGER) BETWEEN 7 AND 9 GROUP BY Dest HAVING COUNT(*) > 1000 ORDER BY 2 DESC LIMIT 10",
+   "median_of_3_s": 1.5772077910369262
+  },
+  "delay minutes by cause, year": {
+   "sql": "SELECT SUM(CarrierDelay), SUM(WeatherDelay), SUM(NASDelay), SUM(SecurityDelay), SUM(LateAircraftDelay) FROM flights WHERE strftime('%Y', FlightDate) = '2025'",
+   "median_of_3_s": 1.1888356249546632
+  },
+  "diverted flights by carrier, December": {
+   "sql": "SELECT Reporting_Airline, SUM(Diverted) FROM flights WHERE FlightDate LIKE '2025-12-%' GROUP BY Reporting_Airline",
+   "median_of_3_s": 0.3368462910875678
+  },
+  "ATL arrivals on-time % by month": {
+   "sql": "SELECT strftime('%m', FlightDate), 100.0 * SUM(ArrDel15 = 0) / COUNT(*) FROM flights WHERE Dest = 'ATL' GROUP BY 1",
+   "median_of_3_s": 0.2508628750219941
+  },
+  "top 10 routes by flights": {
+   "sql": "SELECT Origin || '-' || Dest AS route, COUNT(*) FROM flights GROUP BY route ORDER BY 2 DESC LIMIT 10",
+   "median_of_3_s": 2.103093666024506
+  },
+  "weekday vs weekend on-time %": {
+   "sql": "SELECT CASE WHEN strftime('%w', FlightDate) IN ('0','6') THEN 'weekend' ELSE 'weekday' END, 100.0 * SUM(ArrDel15 = 0) / COUNT(*) FROM flights GROUP BY 1",
+   "median_of_3_s": 2.5462106668855995
+  }
+ },
+ "uncovered": {
+  "on-time % by day of week (all 2025)": {
+   "sql": "SELECT DayOfWeek, COUNT(*), ROUND(100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*), 2) FROM flights GROUP BY DayOfWeek ORDER BY DayOfWeek",
+   "rows": 7,
+   "seconds": 1.4552635829895735,
+   "first_rows": [
+    [
+     1,
+     1050150,
+     74.89
+    ],
+    [
+     2,
+     945648,
+     80.43
+    ],
+    [
+     3,
+     966102,
+     79.51
+    ]
+   ]
+  },
+  "on-time % by 500-mile distance band": {
+   "sql": "SELECT (Distance / 500) * 500 AS band, COUNT(*), ROUND(100.0 * SUM(Cancelled = 0 AND Diverted = 0 AND COALESCE(ArrDel15, 0) = 0) / COUNT(*), 2) FROM flights GROUP BY band ORDER BY band",
+   "rows": 11,
+   "seconds": 1.7739275000058115,
+   "first_rows": [
+    [
+     0,
+     2362137,
+     77.12
+    ],
+    [
+     500,
+     2544452,
+     75.61
+    ],
+    [
+     1000,
+     1154068,
+     75.4
+    ]
+   ]
+  },
+  "cancellation % by route, top 5 routes": {
+   "sql": "SELECT Origin, Dest, COUNT(*), ROUND(100.0 * SUM(Cancelled) / COUNT(*), 2) FROM flights GROUP BY Origin, Dest ORDER BY COUNT(*) DESC LIMIT 5",
+   "rows": 5,
+   "seconds": 5.473539458005689,
+   "first_rows": [
+    [
+     "LGA",
+     "ORD",
+     11545,
+     2.71
+    ],
+    [
+     "ORD",
+     "LGA",
+     11542,
+     2.58
+    ],
+    [
+     "SFO",
+     "LAX",
+     10846,
+     0.43
+    ]
+   ]
+  },
+  "departure on-time % by scheduled hour (Table 4 is per airport only)": {
+   "sql": "SELECT CRSDepTime / 100 AS hour, COUNT(*), ROUND(100.0 * SUM(DepDelay < 15) / SUM(DepDelay IS NOT NULL), 2) FROM flights GROUP BY hour ORDER BY hour",
+   "rows": 25,
+   "seconds": 1.4879540409892797,
+   "first_rows": [
+    [
+     0,
+     11256,
+     79.94
+    ],
+    [
+     1,
+     3440,
+     80.45
+    ],
+    [
+     2,
+     1315,
+     78.23
+    ]
+   ]
+  },
+  "cancellations by reason code": {
+   "sql": "SELECT CancellationCode, COUNT(*) FROM flights WHERE Cancelled = 1 GROUP BY 1",
+   "rows": 4,
+   "seconds": 0.23251100000925362,
+   "first_rows": [
+    [
+     "A",
+     21073
+    ],
+    [
+     "B",
+     63404
+    ],
+    [
+     "C",
+     18349
+    ]
+   ]
+  }
+ }
+}

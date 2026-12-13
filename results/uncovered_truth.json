@@ -1,0 +1,307 @@
+{
+ "about": "Uncovered truth check: DOT publishes the answers to U10 and U12, but not in our registry.",
+ "in_live_registry": false,
+ "departure_hour_2400_rows": 1,
+ "transcribed": {
+  "table5": [
+   {
+    "question_id": "U10-1",
+    "airport": "BOI",
+    "month": "2025-05",
+    "arr_on_time_pct": 82.6,
+    "arr_operations": 1993,
+    "dep_on_time_pct": 87.1,
+    "dep_operations": 1993,
+    "source": "July 2025 ATCR.pdf T5 p21"
+   },
+   {
+    "question_id": "U10-2",
+    "airport": "SAV",
+    "month": "2025-07",
+    "arr_on_time_pct": 61.8,
+    "arr_operations": 1734,
+    "dep_on_time_pct": 64.4,
+    "dep_operations": 1734,
+    "source": "September 2025 ATCR.pdf T5 p24"
+   },
+   {
+    "question_id": "U10-3",
+    "airport": "OKC",
+    "month": "2025-01",
+    "arr_on_time_pct": 76.5,
+    "arr_operations": 1723,
+    "dep_on_time_pct": 82.9,
+    "dep_operations": 1723,
+    "source": "March 2025 ATCR January Data revised 5-9-2025.pdf T5 p23"
+   },
+   {
+    "question_id": "U10-3",
+    "airport": "OKC",
+    "month": "2025-02",
+    "arr_on_time_pct": 75.7,
+    "arr_operations": 1653,
+    "dep_on_time_pct": 80.4,
+    "dep_operations": 1651,
+    "source": "April 2025 ATCR February data.pdf T5 p23"
+   },
+   {
+    "question_id": "U10-3",
+    "airport": "OKC",
+    "month": "2025-03",
+    "arr_on_time_pct": 79.5,
+    "arr_operations": 2032,
+    "dep_on_time_pct": 85.7,
+    "dep_operations": 2031,
+    "source": "May 2025 ATCR March Data_0.pdf T5 p25"
+   }
+  ],
+  "table2a": [
+   {
+    "question_id": "U12-1",
+    "carrier": "DL",
+    "airport": "ATL",
+    "month": "2025-07",
+    "arrivals": 21854,
+    "on_time_pct": 78.7,
+    "source": "September 2025 ATCR.pdf T2A p13"
+   },
+   {
+    "question_id": "U12-1",
+    "carrier": "DL",
+    "airport": "ATL",
+    "month": "2025-08",
+    "arrivals": 20854,
+    "on_time_pct": 84.9,
+    "source": "October 2025 ATCR Revised 12152025.pdf T2A p13"
+   },
+   {
+    "question_id": "U12-1",
+    "carrier": "DL",
+    "airport": "ATL",
+    "month": "2025-09",
+    "arrivals": 19681,
+    "on_time_pct": 91.9,
+    "source": "November 2025 ATCR.pdf T2A p15"
+   },
+   {
+    "question_id": "U12-2",
+    "carrier": "AA",
+    "airport": "DFW",
+    "month": "2025-04",
+    "arrivals": 13534,
+    "on_time_pct": 69.6,
+    "source": "June 2025 ATCR - April Data.pdf T2A p14"
+   },
+   {
+    "question_id": "U12-2",
+    "carrier": "AA",
+    "airport": "DFW",
+    "month": "2025-05",
+    "arrivals": 14377,
+    "on_time_pct": 69.0,
+    "source": "July 2025 ATCR.pdf T2A p14"
+   },
+   {
+    "question_id": "U12-2",
+    "carrier": "AA",
+    "airport": "DFW",
+    "month": "2025-06",
+    "arrivals": 14367,
+    "on_time_pct": 64.6,
+    "source": "August 2025 ATCR - June 2025 and Jan-Jun Data.pdf T2A p16"
+   },
+   {
+    "question_id": "U12-3",
+    "carrier": "WN",
+    "airport": "LAS",
+    "month": "2025-10",
+    "arrivals": 7583,
+    "on_time_pct": 76.5,
+    "source": "December 2025 ATCR.pdf T2A p14"
+   },
+   {
+    "question_id": "U12-3",
+    "carrier": "WN",
+    "airport": "LAS",
+    "month": "2025-11",
+    "arrivals": 7124,
+    "on_time_pct": 79.1,
+    "source": "January 2026 ATCR revised.pdf T2A p14"
+   },
+   {
+    "question_id": "U12-3",
+    "carrier": "WN",
+    "airport": "LAS",
+    "month": "2025-12",
+    "arrivals": 7298,
+    "on_time_pct": 79.0,
+    "source": "February  2026 ATCR.pdf T2A p16"
+   }
+  ]
+ },
+ "check": [
+  {
+   "question_id": "U10-1",
+   "month": "2025-05",
+   "measure": "airport_on_time_pct",
+   "reference": 82.6392373306573,
+   "published": 82.6,
+   "match": true,
+   "arrivals_reference": 1993.0,
+   "arrivals_published": 1993,
+   "arrivals_match": true
+  },
+  {
+   "question_id": "U10-2",
+   "month": "2025-07",
+   "measure": "airport_on_time_pct",
+   "reference": 61.76470588235294,
+   "published": 61.8,
+   "match": true,
+   "arrivals_reference": 1734.0,
+   "arrivals_published": 1734,
+   "arrivals_match": true
+  },
+  {
+   "question_id": "U10-3",
+   "month": "2025-01",
+   "measure": "airport_on_time_pct",
+   "reference": 76.49448636099825,
+   "published": 76.5,
+   "match": true,
+   "arrivals_reference": 1723.0,
+   "arrivals_published": 1723,
+   "arrivals_match": true
+  },
+  {
+   "question_id": "U10-3",
+   "month": "2025-02",
+   "measure": "airport_on_time_pct",
+   "reference": 75.74107683000605,
+   "published": 75.7,
+   "match": true,
+   "arrivals_reference": 1653.0,
+   "arrivals_published": 1653,
+   "arrivals_match": true
+  },
+  {
+   "question_id": "U10-3",
+   "month": "2025-03",
+   "measure": "airport_on_time_pct",
+   "reference": 79.47834645669292,
+   "published": 79.5,
+   "match": true,
+   "arrivals_reference": 2032.0,
+   "arrivals_published": 2032,
+   "arrivals_match": true
+  },
+  {
+   "question_id": "U12-1",
+   "month": "2025-07",
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 21854.0,
+   "published": 21854,
+   "match": true
+  },
+  {
+   "question_id": "U12-1",
+   "month": "2025-08",
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 20854.0,
+   "published": 20854,
+   "match": true
+  },
+  {
+   "question_id": "U12-1",
+   "month": "2025-09",
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 19681.0,
+   "published": 19681,
+   "match": true
+  },
+  {
+   "question_id": "U12-1",
+   "months": [
+    "2025-07",
+    "2025-08",
+    "2025-09"
+   ],
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 62389.0,
+   "published": 62389,
+   "match": true
+  },
+  {
+   "question_id": "U12-2",
+   "month": "2025-04",
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 13534.0,
+   "published": 13534,
+   "match": true
+  },
+  {
+   "question_id": "U12-2",
+   "month": "2025-05",
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 14377.0,
+   "published": 14377,
+   "match": true
+  },
+  {
+   "question_id": "U12-2",
+   "month": "2025-06",
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 14367.0,
+   "published": 14367,
+   "match": true
+  },
+  {
+   "question_id": "U12-2",
+   "months": [
+    "2025-04",
+    "2025-05",
+    "2025-06"
+   ],
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 42278.0,
+   "published": 42278,
+   "match": true
+  },
+  {
+   "question_id": "U12-3",
+   "month": "2025-10",
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 7583.0,
+   "published": 7583,
+   "match": true
+  },
+  {
+   "question_id": "U12-3",
+   "month": "2025-11",
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 7124.0,
+   "published": 7124,
+   "match": true
+  },
+  {
+   "question_id": "U12-3",
+   "month": "2025-12",
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 7298.0,
+   "published": 7298,
+   "match": true
+  },
+  {
+   "question_id": "U12-3",
+   "months": [
+    "2025-10",
+    "2025-11",
+    "2025-12"
+   ],
+   "measure": "airport_arrivals (carrier at airport)",
+   "reference": 22005.0,
+   "published": 22005,
+   "match": true
+  }
+ ]
+}

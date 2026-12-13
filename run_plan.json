@@ -1,0 +1,280 @@
+{
+  "about": "Run order for baseline prompts, rule diagnosis, validation, and the reporting views.",
+  "diagnoser": {
+    "items_from_split": "diagnosis",
+    "max_input_tokens": 16000,
+    "max_items": 20,
+    "model": "claude-sonnet-5-5",
+    "selection": "top-1 candidate taken automatically by diagnose.py"
+  },
+  "format": 3,
+  "gate": {
+    "live": "exact (displayed precision)",
+    "offline_sweep": [
+      "exact",
+      "rel 0.001",
+      "rel 0.005",
+      "rel 0.01",
+      "rel 0.02",
+      "pp 0.1",
+      "pp 0.5",
+      "pp 1",
+      "pp 2"
+    ]
+  },
+  "http_timeout_s": 45,
+  "pairs": {
+    "mid": [
+      "claude-sonnet-5-5",
+      "gpt-6-sol"
+    ],
+    "small": [
+      "claude-haiku-5-5",
+      "gpt-6-luna"
+    ]
+  },
+  "parallelism": 4,
+  "query_timeout_s": 20,
+  "repair": {
+    "eligible": "sql_error: a SQLite statement error; never auth_denied, timeout, row_limit, multiple_statements or size",
+    "max_per_answer": 1
+  },
+  "row_limit": 64,
+  "rule_update": {
+    "heading": "# Additional reporting rules",
+    "max_rounds": 3,
+    "mode": "reconcile",
+    "repeat": 1,
+    "splits": [
+      "validation_time",
+      "validation_semantic"
+    ],
+    "training_split": "diagnosis"
+  },
+  "steps": [
+    {
+      "condition": "c1",
+      "name": "mid-c1-dev",
+      "pair": "mid",
+      "split": "dev",
+      "stage": "development",
+      "type": "answers"
+    },
+    {
+      "condition": "c1",
+      "name": "small-c1-heldout",
+      "pair": "small",
+      "split": "heldout",
+      "stage": "prompt-comparison",
+      "type": "answers"
+    },
+    {
+      "condition": "c2",
+      "name": "small-c2-heldout",
+      "pair": "small",
+      "split": "heldout",
+      "stage": "prompt-comparison",
+      "type": "answers"
+    },
+    {
+      "condition": "c3",
+      "name": "small-c3-heldout",
+      "pair": "small",
+      "split": "heldout",
+      "stage": "prompt-comparison",
+      "type": "answers"
+    },
+    {
+      "condition": "c1_sentences",
+      "name": "small-c1-sentences-heldout",
+      "pair": "small",
+      "split": "heldout",
+      "stage": "prompt-comparison",
+      "type": "answers"
+    },
+    {
+      "condition": "c1",
+      "name": "small-c1-repeat",
+      "pair": "small",
+      "repeat": 2,
+      "split": "heldout",
+      "splits": [
+        "validation_time",
+        "validation_semantic"
+      ],
+      "stage": "baseline-repeat",
+      "type": "answers"
+    },
+    {
+      "condition": "arm_b",
+      "name": "small-armb-heldout",
+      "pair": "small",
+      "split": "heldout",
+      "stage": "reporting-views",
+      "type": "answers"
+    },
+    {
+      "condition": "arm_c",
+      "name": "small-armc-heldout",
+      "pair": "small",
+      "split": "heldout",
+      "stage": "reporting-views",
+      "type": "answers"
+    },
+    {
+      "condition": "c1",
+      "items_from": "small-c1-heldout",
+      "mode": "reconcile",
+      "name": "diagnose-small-c1-reconcile",
+      "repeats": 2,
+      "stage": "diagnoser",
+      "type": "diagnose"
+    },
+    {
+      "condition": "c1",
+      "items_from": "small-c1-heldout",
+      "mode": "ablate",
+      "name": "diagnose-small-c1-ablate",
+      "repeats": 2,
+      "stage": "diagnoser",
+      "type": "diagnose"
+    },
+    {
+      "condition": "c1",
+      "items_from": "small-c1-heldout",
+      "mode": "disagree",
+      "name": "diagnose-small-c1-disagree",
+      "repeats": 2,
+      "stage": "diagnoser",
+      "type": "diagnose"
+    },
+    {
+      "condition": "c1",
+      "items_from": "small-c1-heldout",
+      "mode": "static",
+      "name": "diagnose-small-c1-static",
+      "repeats": 2,
+      "stage": "diagnoser",
+      "type": "diagnose"
+    },
+    {
+      "condition": "c2",
+      "items_from": "small-c2-heldout",
+      "mode": "reconcile",
+      "name": "diagnose-small-c2-reconcile",
+      "repeats": 2,
+      "stage": "diagnoser",
+      "type": "diagnose"
+    },
+    {
+      "condition": "c2",
+      "items_from": "small-c2-heldout",
+      "mode": "ablate",
+      "name": "diagnose-small-c2-ablate",
+      "repeats": 2,
+      "stage": "diagnoser",
+      "type": "diagnose"
+    },
+    {
+      "condition": "c2",
+      "items_from": "small-c2-heldout",
+      "mode": "disagree",
+      "name": "diagnose-small-c2-disagree",
+      "repeats": 2,
+      "stage": "diagnoser",
+      "type": "diagnose"
+    },
+    {
+      "condition": "c2",
+      "items_from": "small-c2-heldout",
+      "mode": "static",
+      "name": "diagnose-small-c2-static",
+      "repeats": 2,
+      "stage": "diagnoser",
+      "type": "diagnose"
+    },
+    {
+      "condition": "c3",
+      "items_from": "small-c1-heldout",
+      "mode": "negative",
+      "name": "diagnose-small-c1-negative",
+      "repeats": 2,
+      "stage": "diagnoser",
+      "type": "diagnose"
+    },
+    {
+      "base_condition": "c1",
+      "condition": "rule_update",
+      "items_from": "small-c1-heldout",
+      "name": "small-rule-update-c1",
+      "pair": "small",
+      "split": "heldout",
+      "splits": [
+        "validation_time",
+        "validation_semantic"
+      ],
+      "stage": "rule-update",
+      "type": "rule_update_chain"
+    },
+    {
+      "base_condition": "c2",
+      "condition": "rule_update",
+      "items_from": "small-c2-heldout",
+      "name": "small-rule-update-c2",
+      "pair": "small",
+      "split": "heldout",
+      "splits": [
+        "validation_time",
+        "validation_semantic"
+      ],
+      "stage": "rule-update",
+      "type": "rule_update_chain"
+    },
+    {
+      "condition": "c1",
+      "name": "mid-c1-heldout",
+      "pair": "mid",
+      "split": "heldout",
+      "stage": "mid",
+      "type": "answers"
+    },
+    {
+      "condition": "c2",
+      "name": "mid-c2-heldout",
+      "pair": "mid",
+      "split": "heldout",
+      "stage": "mid",
+      "type": "answers"
+    },
+    {
+      "condition": "c3",
+      "name": "mid-c3-heldout",
+      "pair": "mid",
+      "split": "heldout",
+      "stage": "mid",
+      "type": "answers"
+    },
+    {
+      "base_condition": "c1",
+      "condition": "rule_update",
+      "name": "mid-rule-update-c1",
+      "optional": true,
+      "pair": "mid",
+      "rule_update_from": "small-rule-update-c1",
+      "split": "heldout",
+      "splits": [
+        "validation_time",
+        "validation_semantic"
+      ],
+      "stage": "mid-rule-update",
+      "type": "answers"
+    }
+  ],
+  "stop_after": [
+    "development"
+  ],
+  "validation_splits": [
+    "validation_time",
+    "validation_semantic"
+  ]
+}

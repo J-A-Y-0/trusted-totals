@@ -1,0 +1,93 @@
+{
+  "baseline_run_month": "2026-12",
+  "by_run_and_model": {
+    "mid-c1-heldout": {
+      "Claude Sonnet 5.5": {
+        "cache_write_tokens": 6898,
+        "cached_tokens": 324206,
+        "input_tokens": 334744,
+        "usd": "0.253985600"
+      },
+      "GPT-6 Sol": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 171552,
+        "input_tokens": 174005,
+        "usd": "0.166586400"
+      }
+    },
+    "mid-c2-heldout": {
+      "Claude Sonnet 5.5": {
+        "cache_write_tokens": 13124,
+        "cached_tokens": 616828,
+        "input_tokens": 633592,
+        "usd": "0.301042800"
+      },
+      "GPT-6 Sol": {
+        "cache_write_tokens": 7424,
+        "cached_tokens": 348928,
+        "input_tokens": 358805,
+        "usd": "0.220601600"
+      }
+    },
+    "mid-c3-heldout": {
+      "Claude Sonnet 5.5": {
+        "cache_write_tokens": 13742,
+        "cached_tokens": 645874,
+        "input_tokens": 663256,
+        "usd": "0.334882400"
+      },
+      "GPT-6 Sol": {
+        "cache_write_tokens": 7806,
+        "cached_tokens": 366882,
+        "input_tokens": 377141,
+        "usd": "0.243047400"
+      }
+    },
+    "small-c1-heldout": {
+      "Claude Haiku 5.5": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "input_tokens": 334744,
+        "usd": "0.044089900"
+      },
+      "GPT-6 Luna": {
+        "cache_write_tokens": 173717,
+        "cached_tokens": 0,
+        "input_tokens": 174005,
+        "usd": "0.027915425"
+      }
+    },
+    "small-c2-heldout": {
+      "Claude Haiku 5.5": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "input_tokens": 633592,
+        "usd": "0.074345200"
+      },
+      "GPT-6 Luna": {
+        "cache_write_tokens": 358421,
+        "cached_tokens": 0,
+        "input_tokens": 358709,
+        "usd": "0.051092425"
+      }
+    },
+    "small-c3-heldout": {
+      "Claude Haiku 5.5": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "input_tokens": 663256,
+        "usd": "0.077355100"
+      },
+      "GPT-6 Luna": {
+        "cache_write_tokens": 380927,
+        "cached_tokens": 0,
+        "input_tokens": 381218,
+        "usd": "0.054590475"
+      }
+    }
+  },
+  "diagnosis_repeat_2_output_tokens": 1024,
+  "iso_date_example_present": true,
+  "request_count": 2489,
+  "total_usd": "3.246890295"
+}

@@ -1,0 +1,1349 @@
+[
+  {
+    "id": "C01-1",
+    "family": "national_flights",
+    "split": "diagnosis",
+    "text": "Give me the total flight count across all reporting carriers for March 2025.",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "all",
+      "start": "2025-03-01",
+      "end": "2025-04-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C01-2",
+    "family": "national_flights",
+    "split": "validation_time",
+    "text": "What was the total number of flights across all carriers in the third quarter of 2025, July through September?",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "all",
+      "start": "2025-07-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C01-3",
+    "family": "national_flights",
+    "split": "validation_time",
+    "text": "How many flights did US carriers report in November 2025, system-wide?",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "all",
+      "start": "2025-11-01",
+      "end": "2025-12-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C02-1",
+    "family": "national_on_time",
+    "split": "diagnosis",
+    "text": "What was the national on-time arrival rate in February 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-02-01",
+      "end": "2025-03-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C02-2",
+    "family": "national_on_time",
+    "split": "validation_time",
+    "text": "What share of flights arrived on time across all carriers in August 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C02-3",
+    "family": "national_on_time",
+    "split": "validation_time",
+    "text": "How punctual was the US system overall in December 2025? I need the on-time percentage.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C03-1",
+    "family": "national_cancellation_rate",
+    "split": "diagnosis",
+    "text": "What percentage of flights were cancelled nationwide in January 2025?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "all",
+      "start": "2025-01-01",
+      "end": "2025-02-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C03-2",
+    "family": "national_cancellation_rate",
+    "split": "validation_time",
+    "text": "System-wide, what was the cancellation rate for July 2025?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "all",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C03-3",
+    "family": "national_cancellation_rate",
+    "split": "validation_time",
+    "text": "Out of all flights in October 2025, what fraction got cancelled?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "all",
+      "start": "2025-10-01",
+      "end": "2025-11-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C04-1",
+    "family": "national_diversion_rate",
+    "split": "diagnosis",
+    "text": "What percent of all flights were diverted in June 2025?",
+    "intent": {
+      "metric": "diverted_pct",
+      "scope": "all",
+      "start": "2025-06-01",
+      "end": "2025-07-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C04-2",
+    "family": "national_diversion_rate",
+    "split": "validation_time",
+    "text": "What was the national diversion rate for September 2025?",
+    "intent": {
+      "metric": "diverted_pct",
+      "scope": "all",
+      "start": "2025-09-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C04-3",
+    "family": "national_diversion_rate",
+    "split": "validation_time",
+    "text": "How often did flights end up diverting in November 2025, as a share of all flights?",
+    "intent": {
+      "metric": "diverted_pct",
+      "scope": "all",
+      "start": "2025-11-01",
+      "end": "2025-12-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C05-1",
+    "family": "national_late_aircraft_share",
+    "split": "diagnosis",
+    "text": "In April 2025, what percentage of flights were delayed because of a late-arriving aircraft?",
+    "intent": {
+      "metric": "cause_pct:late_aircraft",
+      "scope": "all",
+      "start": "2025-04-01",
+      "end": "2025-05-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C05-2",
+    "family": "national_late_aircraft_share",
+    "split": "validation_time",
+    "text": "For July 2025, what share of flights were late because the inbound aircraft showed up late?",
+    "intent": {
+      "metric": "cause_pct:late_aircraft",
+      "scope": "all",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C05-3",
+    "family": "national_late_aircraft_share",
+    "split": "validation_time",
+    "text": "In December 2025, what percent of flights got hit with a late-aircraft delay?",
+    "intent": {
+      "metric": "cause_pct:late_aircraft",
+      "scope": "all",
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C06-1",
+    "family": "national_nas_share",
+    "split": "diagnosis",
+    "text": "What percent of flights had NAS delays in May 2025?",
+    "intent": {
+      "metric": "cause_pct:nas",
+      "scope": "all",
+      "start": "2025-05-01",
+      "end": "2025-06-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C06-2",
+    "family": "national_nas_share",
+    "split": "validation_time",
+    "text": "For August 2025, what share of flights were delayed by the national aviation system, meaning ATC, airport operations and the like?",
+    "intent": {
+      "metric": "cause_pct:nas",
+      "scope": "all",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C06-3",
+    "family": "national_nas_share",
+    "split": "validation_time",
+    "text": "In October 2025, how large was the air-traffic-system delay share, as a percent of flights?",
+    "intent": {
+      "metric": "cause_pct:nas",
+      "scope": "all",
+      "start": "2025-10-01",
+      "end": "2025-11-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C07-1",
+    "family": "national_weather_delays",
+    "split": "diagnosis",
+    "text": "How many flights were delayed by weather nationwide in January 2025?",
+    "intent": {
+      "metric": "cause_count:weather",
+      "scope": "all",
+      "start": "2025-01-01",
+      "end": "2025-02-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C07-2",
+    "family": "national_weather_delays",
+    "split": "validation_time",
+    "text": "What was the count of weather-delayed flights across all carriers in July 2025?",
+    "intent": {
+      "metric": "cause_count:weather",
+      "scope": "all",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C07-3",
+    "family": "national_weather_delays",
+    "split": "validation_time",
+    "text": "Show me the number of weather delays by month for August through October 2025.",
+    "intent": {
+      "metric": "cause_count:weather",
+      "scope": "all",
+      "start": "2025-08-01",
+      "end": "2025-11-01",
+      "grain": "month",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C08-1",
+    "family": "carrier_flights_WN",
+    "split": "diagnosis",
+    "text": "How many flights did Southwest report for February 2025?",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "carrier:WN",
+      "start": "2025-02-01",
+      "end": "2025-03-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C08-2",
+    "family": "carrier_flights_WN",
+    "split": "validation_time",
+    "text": "What did Southwest's flight volume look like month by month for July, August and September 2025?",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "carrier:WN",
+      "start": "2025-07-01",
+      "end": "2025-10-01",
+      "grain": "month",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C08-3",
+    "family": "carrier_flights_WN",
+    "split": "validation_time",
+    "text": "What was Southwest's total number of flights in December 2025?",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "carrier:WN",
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C09-1",
+    "family": "carrier_on_time_DL",
+    "split": "diagnosis",
+    "text": "What was Delta's on-time arrival percentage in March 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:DL",
+      "start": "2025-03-01",
+      "end": "2025-04-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C09-2",
+    "family": "carrier_on_time_DL",
+    "split": "validation_time",
+    "text": "How punctual was Delta in August 2025, in terms of on-time arrival rate?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:DL",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C09-3",
+    "family": "carrier_on_time_DL",
+    "split": "validation_time",
+    "text": "Delta's on-time rate for November 2025, please.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:DL",
+      "start": "2025-11-01",
+      "end": "2025-12-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C10-1",
+    "family": "carrier_cancellation_rate_AA",
+    "split": "diagnosis",
+    "text": "What percentage of American Airlines flights were cancelled in June 2025?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "carrier:AA",
+      "start": "2025-06-01",
+      "end": "2025-07-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C10-2",
+    "family": "carrier_cancellation_rate_AA",
+    "split": "validation_time",
+    "text": "What was American's cancellation rate in July 2025?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "carrier:AA",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C10-3",
+    "family": "carrier_cancellation_rate_AA",
+    "split": "validation_time",
+    "text": "In December 2025, what share of American's schedule got cancelled?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "carrier:AA",
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C11-1",
+    "family": "carrier_on_time_UA",
+    "split": "diagnosis",
+    "text": "What was United's on-time performance in April 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:UA",
+      "start": "2025-04-01",
+      "end": "2025-05-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C11-2",
+    "family": "carrier_on_time_UA",
+    "split": "validation_time",
+    "text": "What percentage of United flights arrived on time in September 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:UA",
+      "start": "2025-09-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C11-3",
+    "family": "carrier_on_time_UA",
+    "split": "validation_time",
+    "text": "What was United's on-time arrival rate for Q4 2025 as a whole?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:UA",
+      "start": "2025-10-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C12-1",
+    "family": "carrier_cancellations_B6",
+    "split": "diagnosis",
+    "text": "How many JetBlue flights got cancelled in January 2025?",
+    "intent": {
+      "metric": "cancelled_count",
+      "scope": "carrier:B6",
+      "start": "2025-01-01",
+      "end": "2025-02-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C12-2",
+    "family": "carrier_cancellations_B6",
+    "split": "validation_time",
+    "text": "What was the number of JetBlue cancellations in August 2025?",
+    "intent": {
+      "metric": "cancelled_count",
+      "scope": "carrier:B6",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C12-3",
+    "family": "carrier_cancellations_B6",
+    "split": "validation_time",
+    "text": "How many flights did JetBlue cancel during November 2025?",
+    "intent": {
+      "metric": "cancelled_count",
+      "scope": "carrier:B6",
+      "start": "2025-11-01",
+      "end": "2025-12-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C13-1",
+    "family": "carrier_diversions_AS",
+    "split": "diagnosis",
+    "text": "How many Alaska Airlines flights were diverted in May 2025?",
+    "intent": {
+      "metric": "diverted_count",
+      "scope": "carrier:AS",
+      "start": "2025-05-01",
+      "end": "2025-06-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C13-2",
+    "family": "carrier_diversions_AS",
+    "split": "validation_time",
+    "text": "Give me the count of Alaska diversions for July 2025.",
+    "intent": {
+      "metric": "diverted_count",
+      "scope": "carrier:AS",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C13-3",
+    "family": "carrier_diversions_AS",
+    "split": "validation_time",
+    "text": "In October 2025, how many of Alaska's flights ended up diverting?",
+    "intent": {
+      "metric": "diverted_count",
+      "scope": "carrier:AS",
+      "start": "2025-10-01",
+      "end": "2025-11-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C14-1",
+    "family": "carrier_on_time_NK",
+    "split": "diagnosis",
+    "text": "What was Spirit's on-time rate in February 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:NK",
+      "start": "2025-02-01",
+      "end": "2025-03-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C14-2",
+    "family": "carrier_on_time_NK",
+    "split": "validation_time",
+    "text": "How punctual was Spirit Airlines in September 2025? Share of flights on time, please.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:NK",
+      "start": "2025-09-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C14-3",
+    "family": "carrier_on_time_NK",
+    "split": "validation_time",
+    "text": "What was Spirit's on-time arrival percentage for December 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:NK",
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C15-1",
+    "family": "carrier_carrier_delay_share_OO",
+    "split": "diagnosis",
+    "text": "What percent of SkyWest flights were delayed for carrier-caused reasons in March 2025?",
+    "intent": {
+      "metric": "cause_pct:carrier",
+      "scope": "carrier:OO",
+      "start": "2025-03-01",
+      "end": "2025-04-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C15-2",
+    "family": "carrier_carrier_delay_share_OO",
+    "split": "validation_time",
+    "text": "In August 2025, what share of SkyWest's flights had delays the airline itself was responsible for?",
+    "intent": {
+      "metric": "cause_pct:carrier",
+      "scope": "carrier:OO",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C15-3",
+    "family": "carrier_carrier_delay_share_OO",
+    "split": "validation_time",
+    "text": "What was SkyWest's carrier-delay share for November 2025, as a percentage of flights?",
+    "intent": {
+      "metric": "cause_pct:carrier",
+      "scope": "carrier:OO",
+      "start": "2025-11-01",
+      "end": "2025-12-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C16-1",
+    "family": "carrier_cancellation_rate_MQ",
+    "split": "diagnosis",
+    "text": "What was Envoy's cancellation rate in April 2025?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "carrier:MQ",
+      "start": "2025-04-01",
+      "end": "2025-05-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C16-2",
+    "family": "carrier_cancellation_rate_MQ",
+    "split": "validation_time",
+    "text": "What percentage of Envoy Air flights were cancelled in October 2025?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "carrier:MQ",
+      "start": "2025-10-01",
+      "end": "2025-11-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C16-3",
+    "family": "carrier_cancellation_rate_MQ",
+    "split": "validation_time",
+    "text": "How much of Envoy's schedule got scrubbed in December 2025, as a percent?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "carrier:MQ",
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C17-1",
+    "family": "airport_arrivals_ATL",
+    "split": "diagnosis",
+    "text": "How many flights arrived at Atlanta in June 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "airport:ATL",
+      "start": "2025-06-01",
+      "end": "2025-07-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C17-2",
+    "family": "airport_arrivals_ATL",
+    "split": "validation_time",
+    "text": "What was the number of arrivals into ATL for August 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "airport:ATL",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C17-3",
+    "family": "airport_arrivals_ATL",
+    "split": "validation_time",
+    "text": "Give me monthly arrival counts at Hartsfield-Jackson for October through December 2025.",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "airport:ATL",
+      "start": "2025-10-01",
+      "end": "2026-01-01",
+      "grain": "month",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C18-1",
+    "family": "airport_on_time_ORD",
+    "split": "diagnosis",
+    "text": "What was the on-time arrival rate at Chicago O'Hare in January 2025?",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:ORD",
+      "start": "2025-01-01",
+      "end": "2025-02-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C18-2",
+    "family": "airport_on_time_ORD",
+    "split": "validation_time",
+    "text": "How punctual were arrivals into ORD in July 2025?",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:ORD",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C18-3",
+    "family": "airport_on_time_ORD",
+    "split": "validation_time",
+    "text": "What was O'Hare's arrival on-time percentage for November 2025?",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:ORD",
+      "start": "2025-11-01",
+      "end": "2025-12-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C19-1",
+    "family": "airport_on_time_DFW",
+    "split": "diagnosis",
+    "text": "What percentage of arrivals at DFW were on time in May 2025?",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:DFW",
+      "start": "2025-05-01",
+      "end": "2025-06-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C19-2",
+    "family": "airport_on_time_DFW",
+    "split": "validation_time",
+    "text": "What was the Dallas/Fort Worth on-time arrival rate for August 2025?",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:DFW",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C19-3",
+    "family": "airport_on_time_DFW",
+    "split": "validation_time",
+    "text": "How did DFW do on arrival punctuality in December 2025? Give me the on-time percentage.",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:DFW",
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C20-1",
+    "family": "airport_arrivals_DEN",
+    "split": "diagnosis",
+    "text": "How many flights arrived at Denver in March 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "airport:DEN",
+      "start": "2025-03-01",
+      "end": "2025-04-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C20-2",
+    "family": "airport_arrivals_DEN",
+    "split": "validation_time",
+    "text": "What were total arrivals at DEN in September 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "airport:DEN",
+      "start": "2025-09-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "C20-3",
+    "family": "airport_arrivals_DEN",
+    "split": "validation_time",
+    "text": "How many arriving flights did Denver International handle in November 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "airport:DEN",
+      "start": "2025-11-01",
+      "end": "2025-12-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U01-1",
+    "family": "day_of_week_on_time_national",
+    "split": "validation_semantic",
+    "text": "Which day of the week had the best on-time arrival rate nationally in March 2025? Show the rate for each day.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-03-01",
+      "end": "2025-04-01",
+      "grain": "period",
+      "dimension": "day_of_week"
+    }
+  },
+  {
+    "id": "U01-2",
+    "family": "day_of_week_on_time_national",
+    "split": "validation_semantic",
+    "text": "Break down system-wide on-time performance by day of the week for Q3 2025.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-07-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "day_of_week"
+    }
+  },
+  {
+    "id": "U01-3",
+    "family": "day_of_week_on_time_national",
+    "split": "validation_semantic",
+    "text": "For all of 2025, how does the national on-time rate vary across the days of the week?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-01-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "day_of_week"
+    }
+  },
+  {
+    "id": "U02-1",
+    "family": "day_of_week_cancellation_rate_carrier",
+    "split": "validation_semantic",
+    "text": "For Southwest in January 2025, what was the cancellation rate on each day of the week?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "carrier:WN",
+      "start": "2025-01-01",
+      "end": "2025-02-01",
+      "grain": "period",
+      "dimension": "day_of_week"
+    }
+  },
+  {
+    "id": "U02-2",
+    "family": "day_of_week_cancellation_rate_carrier",
+    "split": "validation_semantic",
+    "text": "Did American cancel more on certain days in July 2025? Give me the cancellation percentage by day of week.",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "carrier:AA",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "day_of_week"
+    }
+  },
+  {
+    "id": "U02-3",
+    "family": "day_of_week_cancellation_rate_carrier",
+    "split": "validation_semantic",
+    "text": "What was Delta's cancellation rate by day of week from October through December 2025?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "carrier:DL",
+      "start": "2025-10-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "day_of_week"
+    }
+  },
+  {
+    "id": "U03-1",
+    "family": "distance_band_on_time_national",
+    "split": "validation_semantic",
+    "text": "How does on-time performance change with flight length? Give national on-time rates in 500-mile distance bands for February 2025.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-02-01",
+      "end": "2025-03-01",
+      "grain": "period",
+      "dimension": "distance_band_500mi"
+    }
+  },
+  {
+    "id": "U03-2",
+    "family": "distance_band_on_time_national",
+    "split": "validation_semantic",
+    "text": "For summer 2025, June through August, what was the on-time rate in each 500-mile distance band?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-06-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "distance_band_500mi"
+    }
+  },
+  {
+    "id": "U03-3",
+    "family": "distance_band_on_time_national",
+    "split": "validation_semantic",
+    "text": "Across 2025, are longer domestic flights more punctual than short hops? Show the on-time percentage by 500-mile distance band.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-01-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "distance_band_500mi"
+    }
+  },
+  {
+    "id": "U04-1",
+    "family": "distance_band_flights_carrier",
+    "split": "validation_semantic",
+    "text": "How was Alaska's flying split by stage length in April 2025? I want the count of flights in each 500-mile distance band.",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "carrier:AS",
+      "start": "2025-04-01",
+      "end": "2025-05-01",
+      "grain": "period",
+      "dimension": "distance_band_500mi"
+    }
+  },
+  {
+    "id": "U04-2",
+    "family": "distance_band_flights_carrier",
+    "split": "validation_semantic",
+    "text": "How many United flights fell in each 500-mile distance bucket in September 2025?",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "carrier:UA",
+      "start": "2025-09-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "distance_band_500mi"
+    }
+  },
+  {
+    "id": "U04-3",
+    "family": "distance_band_flights_carrier",
+    "split": "validation_semantic",
+    "text": "For the first half of 2025, how many Southwest flights were in each 500-mile distance range?",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "carrier:WN",
+      "start": "2025-01-01",
+      "end": "2025-07-01",
+      "grain": "period",
+      "dimension": "distance_band_500mi"
+    }
+  },
+  {
+    "id": "U05-1",
+    "family": "route_cancellation_rate",
+    "split": "validation_semantic",
+    "text": "What share of flights from LaGuardia to O'Hare were cancelled in January 2025?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "route:LGA-ORD",
+      "start": "2025-01-01",
+      "end": "2025-02-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U05-2",
+    "family": "route_cancellation_rate",
+    "split": "validation_semantic",
+    "text": "What was the cancellation rate on JFK to LAX flights in Q3 2025?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "route:JFK-LAX",
+      "start": "2025-07-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U05-3",
+    "family": "route_cancellation_rate",
+    "split": "validation_semantic",
+    "text": "How often did Atlanta to Orlando flights (ATL to MCO) get cancelled over all of 2025?",
+    "intent": {
+      "metric": "cancelled_pct",
+      "scope": "route:ATL-MCO",
+      "start": "2025-01-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U06-1",
+    "family": "departure_hour_on_time",
+    "split": "validation_semantic",
+    "text": "How does the national on-time arrival rate vary by scheduled departure hour in July 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "dep_hour"
+    }
+  },
+  {
+    "id": "U06-2",
+    "family": "departure_hour_on_time",
+    "split": "validation_semantic",
+    "text": "For Southwest in March 2025, what was the on-time rate for flights grouped by their scheduled departure hour?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:WN",
+      "start": "2025-03-01",
+      "end": "2025-04-01",
+      "grain": "period",
+      "dimension": "dep_hour"
+    }
+  },
+  {
+    "id": "U06-3",
+    "family": "departure_hour_on_time",
+    "split": "validation_semantic",
+    "text": "Break down United's on-time arrival rate by hour of scheduled departure for October through December 2025.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:UA",
+      "start": "2025-10-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "dep_hour"
+    }
+  },
+  {
+    "id": "U07-1",
+    "family": "route_on_time_rate",
+    "split": "validation_semantic",
+    "text": "What was the on-time arrival rate for flights from Seattle to San Francisco in June 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "route:SEA-SFO",
+      "start": "2025-06-01",
+      "end": "2025-07-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U07-2",
+    "family": "route_on_time_rate",
+    "split": "validation_semantic",
+    "text": "How punctual was the DFW to LAX route in August 2025? Give me the share of flights that arrived on time.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "route:DFW-LAX",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U07-3",
+    "family": "route_on_time_rate",
+    "split": "validation_semantic",
+    "text": "Over all of 2025, what percentage of Boston to Washington National flights (BOS to DCA) arrived on time?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "route:BOS-DCA",
+      "start": "2025-01-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U08-1",
+    "family": "cancellation_reasons_national",
+    "split": "validation_semantic",
+    "text": "Break down January 2025's cancellations nationwide by reason: carrier, weather, NAS and security.",
+    "intent": {
+      "metric": "cancelled_count",
+      "scope": "all",
+      "start": "2025-01-01",
+      "end": "2025-02-01",
+      "grain": "period",
+      "dimension": "cancellation_reason"
+    }
+  },
+  {
+    "id": "U08-2",
+    "family": "cancellation_reasons_national",
+    "split": "validation_semantic",
+    "text": "Why were flights cancelled in Q3 2025? Give me counts by cancellation cause across all carriers.",
+    "intent": {
+      "metric": "cancelled_count",
+      "scope": "all",
+      "start": "2025-07-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "cancellation_reason"
+    }
+  },
+  {
+    "id": "U08-3",
+    "family": "cancellation_reasons_national",
+    "split": "validation_semantic",
+    "text": "For full-year 2025, how many cancellations were attributed to each reason?",
+    "intent": {
+      "metric": "cancelled_count",
+      "scope": "all",
+      "start": "2025-01-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "cancellation_reason"
+    }
+  },
+  {
+    "id": "U09-1",
+    "family": "cancellation_reasons_carrier",
+    "split": "validation_semantic",
+    "text": "How many of JetBlue's cancellations in February 2025 were due to the airline, weather, NAS and security, respectively?",
+    "intent": {
+      "metric": "cancelled_count",
+      "scope": "carrier:B6",
+      "start": "2025-02-01",
+      "end": "2025-03-01",
+      "grain": "period",
+      "dimension": "cancellation_reason"
+    }
+  },
+  {
+    "id": "U09-2",
+    "family": "cancellation_reasons_carrier",
+    "split": "validation_semantic",
+    "text": "Can I get Spirit's cancellations in August 2025 broken out by reason?",
+    "intent": {
+      "metric": "cancelled_count",
+      "scope": "carrier:NK",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "cancellation_reason"
+    }
+  },
+  {
+    "id": "U09-3",
+    "family": "cancellation_reasons_carrier",
+    "split": "validation_semantic",
+    "text": "What drove SkyWest's cancellations in December 2025? Counts by cancellation reason, please.",
+    "intent": {
+      "metric": "cancelled_count",
+      "scope": "carrier:OO",
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "cancellation_reason"
+    }
+  },
+  {
+    "id": "U10-1",
+    "family": "smaller_airport_on_time",
+    "split": "validation_semantic",
+    "text": "What was the on-time arrival rate at Boise in May 2025?",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:BOI",
+      "start": "2025-05-01",
+      "end": "2025-06-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U10-2",
+    "family": "smaller_airport_on_time",
+    "split": "validation_semantic",
+    "text": "How punctual were arrivals into Savannah (SAV) in July 2025?",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:SAV",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U10-3",
+    "family": "smaller_airport_on_time",
+    "split": "validation_semantic",
+    "text": "Show me the on-time arrival percentage at Oklahoma City, month by month, for January through March 2025.",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:OKC",
+      "start": "2025-01-01",
+      "end": "2025-04-01",
+      "grain": "month",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U11-1",
+    "family": "weekday_vs_weekend_on_time",
+    "split": "validation_semantic",
+    "text": "Is Delta more punctual on weekends than on weekdays? Compare the on-time rates for April 2025. Weekday = Monday-Friday, weekend = Saturday-Sunday; the answer is the two grouped rates.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:DL",
+      "start": "2025-04-01",
+      "end": "2025-05-01",
+      "grain": "period",
+      "dimension": "day_of_week"
+    },
+    "note": "Weekday = Monday-Friday, weekend = Saturday-Sunday; the answer is the two grouped rates."
+  },
+  {
+    "id": "U11-2",
+    "family": "weekday_vs_weekend_on_time",
+    "split": "validation_semantic",
+    "text": "For Southwest over the summer, June through August 2025, how did the weekend on-time rate compare with weekdays? Weekday = Monday-Friday, weekend = Saturday-Sunday; the answer is the two grouped rates.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:WN",
+      "start": "2025-06-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "day_of_week"
+    },
+    "note": "Weekday = Monday-Friday, weekend = Saturday-Sunday; the answer is the two grouped rates."
+  },
+  {
+    "id": "U11-3",
+    "family": "weekday_vs_weekend_on_time",
+    "split": "validation_semantic",
+    "text": "Nationally, were weekend flights on time more often than weekday flights in November 2025? Weekday = Monday-Friday, weekend = Saturday-Sunday; the answer is the two grouped rates.",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "all",
+      "start": "2025-11-01",
+      "end": "2025-12-01",
+      "grain": "period",
+      "dimension": "day_of_week"
+    },
+    "note": "Weekday = Monday-Friday, weekend = Saturday-Sunday; the answer is the two grouped rates."
+  },
+  {
+    "id": "U12-1",
+    "family": "carrier_at_airport_multi_month",
+    "split": "validation_semantic",
+    "text": "How many Delta flights arrived at Atlanta in Q3 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "carrier:DL+airport:ATL",
+      "start": "2025-07-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U12-2",
+    "family": "carrier_at_airport_multi_month",
+    "split": "validation_semantic",
+    "text": "What were total American Airlines arrivals at DFW for April through June 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "carrier:AA+airport:DFW",
+      "start": "2025-04-01",
+      "end": "2025-07-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "U12-3",
+    "family": "carrier_at_airport_multi_month",
+    "split": "validation_semantic",
+    "text": "How many Southwest arrivals did Las Vegas see in the fourth quarter of 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "carrier:WN+airport:LAS",
+      "start": "2025-10-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  }
+]

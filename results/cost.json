@@ -1,0 +1,78 @@
+{
+ "rates_nano_usd_per_token": {
+  "haiku": {
+   "input": 100,
+   "output": 500,
+   "cache_read": 10,
+   "cache_write": 200
+  },
+  "luna": {
+   "input": 100,
+   "output": 500,
+   "cache_read": 10,
+   "cache_write": 125
+  },
+  "sonnet": {
+   "input": 2000,
+   "output": 10000,
+   "cache_read": 100,
+   "cache_write": 4000
+  },
+  "sol": {
+   "input": 2000,
+   "output": 10000,
+   "cache_read": 200,
+   "cache_write": 2500
+  }
+ },
+ "prefix_tokens": {
+  "C1 field dictionary": 578.25,
+  "C2 dictionary + official business text": 3096.75
+ },
+ "rows": [
+  {
+   "condition": "C1 field dictionary",
+   "pair": "small",
+   "usd_no_cache": 0.06490704000000001,
+   "usd_cached": 0.054092030250000006,
+   "usd_no_cache_prefix_plus15": 0.06673893600000001,
+   "per_model_no_cache": {
+    "haiku": 0.032453520000000007,
+    "luna": 0.032453520000000007
+   }
+  },
+  {
+   "condition": "C1 field dictionary",
+   "pair": "mid",
+   "usd_no_cache": 1.2559008,
+   "usd_cached": 1.03355211,
+   "usd_no_cache_prefix_plus15": 1.29253872,
+   "per_model_no_cache": {
+    "sonnet": 0.6068304,
+    "sol": 0.6490704
+   }
+  },
+  {
+   "condition": "C2 dictionary + official business text",
+   "pair": "small",
+   "usd_no_cache": 0.11809776000000001,
+   "usd_cached": 0.060179244750000006,
+   "usd_no_cache_prefix_plus15": 0.12790826400000002,
+   "per_model_no_cache": {
+    "haiku": 0.059048880000000005,
+    "luna": 0.059048880000000005
+   }
+  },
+  {
+   "condition": "C2 dictionary + official business text",
+   "pair": "mid",
+   "usd_no_cache": 2.3197152,
+   "usd_cached": 1.1289528899999999,
+   "usd_no_cache_prefix_plus15": 2.5159252800000003,
+   "per_model_no_cache": {
+    "sonnet": 1.1387376,
+    "sol": 1.1809776
+   }
+  }
+ ]
+}

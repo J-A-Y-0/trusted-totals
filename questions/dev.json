@@ -1,0 +1,338 @@
+[
+  {
+    "id": "D01-1",
+    "family": "dev_national_departure_on_time",
+    "split": "dev",
+    "text": "What share of flights left on time nationwide in February 2025?",
+    "intent": {
+      "metric": "dep_on_time_pct",
+      "scope": "all",
+      "start": "2025-02-01",
+      "end": "2025-03-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D01-2",
+    "family": "dev_national_departure_on_time",
+    "split": "dev",
+    "text": "What was the system-wide on-time departure rate in May 2025?",
+    "intent": {
+      "metric": "dep_on_time_pct",
+      "scope": "all",
+      "start": "2025-05-01",
+      "end": "2025-06-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D01-3",
+    "family": "dev_national_departure_on_time",
+    "split": "dev",
+    "text": "How punctual were departures across all carriers in October 2025?",
+    "intent": {
+      "metric": "dep_on_time_pct",
+      "scope": "all",
+      "start": "2025-10-01",
+      "end": "2025-11-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D02-1",
+    "family": "dev_carrier_on_time_G4",
+    "split": "dev",
+    "text": "What was Allegiant's on-time arrival rate in March 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:G4",
+      "start": "2025-03-01",
+      "end": "2025-04-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D02-2",
+    "family": "dev_carrier_on_time_G4",
+    "split": "dev",
+    "text": "How punctual was Allegiant in July 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:G4",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D02-3",
+    "family": "dev_carrier_on_time_G4",
+    "split": "dev",
+    "text": "Allegiant on-time percentage for September 2025?",
+    "intent": {
+      "metric": "on_time_pct",
+      "scope": "carrier:G4",
+      "start": "2025-09-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D03-1",
+    "family": "dev_carrier_flights_YX",
+    "split": "dev",
+    "text": "How many flights did Republic Airways report in January 2025?",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "carrier:YX",
+      "start": "2025-01-01",
+      "end": "2025-02-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D03-2",
+    "family": "dev_carrier_flights_YX",
+    "split": "dev",
+    "text": "What was Republic's total flight count for June 2025?",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "carrier:YX",
+      "start": "2025-06-01",
+      "end": "2025-07-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D03-3",
+    "family": "dev_carrier_flights_YX",
+    "split": "dev",
+    "text": "Give me Republic Airways' flight volume for November 2025.",
+    "intent": {
+      "metric": "flights_reported",
+      "scope": "carrier:YX",
+      "start": "2025-11-01",
+      "end": "2025-12-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D04-1",
+    "family": "dev_airport_arrivals_LAS",
+    "split": "dev",
+    "text": "How many flights arrived at Las Vegas in April 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "airport:LAS",
+      "start": "2025-04-01",
+      "end": "2025-05-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D04-2",
+    "family": "dev_airport_arrivals_LAS",
+    "split": "dev",
+    "text": "What was the arrival count at LAS for August 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "airport:LAS",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D04-3",
+    "family": "dev_airport_arrivals_LAS",
+    "split": "dev",
+    "text": "Total arrivals into Harry Reid International in December 2025?",
+    "intent": {
+      "metric": "airport_arrivals",
+      "scope": "airport:LAS",
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D05-1",
+    "family": "dev_airport_on_time_SEA",
+    "split": "dev",
+    "text": "What was Seattle-Tacoma's arrival on-time rate in February 2025?",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:SEA",
+      "start": "2025-02-01",
+      "end": "2025-03-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D05-2",
+    "family": "dev_airport_on_time_SEA",
+    "split": "dev",
+    "text": "What percentage of arrivals at SEA were on time in June 2025?",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:SEA",
+      "start": "2025-06-01",
+      "end": "2025-07-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D05-3",
+    "family": "dev_airport_on_time_SEA",
+    "split": "dev",
+    "text": "How punctual were arrivals into Seattle in October 2025?",
+    "intent": {
+      "metric": "airport_on_time_pct",
+      "scope": "airport:SEA",
+      "start": "2025-10-01",
+      "end": "2025-11-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D06-1",
+    "family": "dev_carrier_late_aircraft_share_F9",
+    "split": "dev",
+    "text": "What percent of Frontier flights were delayed by a late-arriving aircraft in March 2025?",
+    "intent": {
+      "metric": "cause_pct:late_aircraft",
+      "scope": "carrier:F9",
+      "start": "2025-03-01",
+      "end": "2025-04-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D06-2",
+    "family": "dev_carrier_late_aircraft_share_F9",
+    "split": "dev",
+    "text": "In August 2025, what share of Frontier's flights had late-aircraft delays?",
+    "intent": {
+      "metric": "cause_pct:late_aircraft",
+      "scope": "carrier:F9",
+      "start": "2025-08-01",
+      "end": "2025-09-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D06-3",
+    "family": "dev_carrier_late_aircraft_share_F9",
+    "split": "dev",
+    "text": "Frontier's late-aircraft delay share for December 2025, as a percentage of flights?",
+    "intent": {
+      "metric": "cause_pct:late_aircraft",
+      "scope": "carrier:F9",
+      "start": "2025-12-01",
+      "end": "2026-01-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D07-1",
+    "family": "dev_carrier_diversion_rate_OH",
+    "split": "dev",
+    "text": "What was PSA Airlines' diversion rate in May 2025?",
+    "intent": {
+      "metric": "diverted_pct",
+      "scope": "carrier:OH",
+      "start": "2025-05-01",
+      "end": "2025-06-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D07-2",
+    "family": "dev_carrier_diversion_rate_OH",
+    "split": "dev",
+    "text": "What percent of PSA flights diverted in September 2025?",
+    "intent": {
+      "metric": "diverted_pct",
+      "scope": "carrier:OH",
+      "start": "2025-09-01",
+      "end": "2025-10-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D07-3",
+    "family": "dev_carrier_diversion_rate_OH",
+    "split": "dev",
+    "text": "How often did PSA flights divert in the first quarter of 2025, as a share of flights?",
+    "intent": {
+      "metric": "diverted_pct",
+      "scope": "carrier:OH",
+      "start": "2025-01-01",
+      "end": "2025-04-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D08-1",
+    "family": "dev_route_avg_delay",
+    "split": "dev",
+    "text": "What was the average arrival delay on San Francisco to Los Angeles flights in January 2025?",
+    "intent": {
+      "metric": "avg_arrival_delay_min",
+      "scope": "route:SFO-LAX",
+      "start": "2025-01-01",
+      "end": "2025-02-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D08-2",
+    "family": "dev_route_avg_delay",
+    "split": "dev",
+    "text": "Average arrival delay in minutes for SFO to LAX in July 2025?",
+    "intent": {
+      "metric": "avg_arrival_delay_min",
+      "scope": "route:SFO-LAX",
+      "start": "2025-07-01",
+      "end": "2025-08-01",
+      "grain": "period",
+      "dimension": "none"
+    }
+  },
+  {
+    "id": "D08-3",
+    "family": "dev_route_avg_delay",
+    "split": "dev",
+    "text": "For the first half of 2025, what was the average arrival delay on the SFO-LAX route, month by month?",
+    "intent": {
+      "metric": "avg_arrival_delay_min",
+      "scope": "route:SFO-LAX",
+      "start": "2025-01-01",
+      "end": "2025-07-01",
+      "grain": "month",
+      "dimension": "none"
+    }
+  }
+]
